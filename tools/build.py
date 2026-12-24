@@ -6,6 +6,7 @@
 Writes plain HTML for every build, so search engines, AI agents and link previews
 can read the directory without running JavaScript.
 """
+import os
 import argparse, asyncio, base64, csv, hashlib, html, io, json, re, urllib.parse, urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -15,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PUB, SITE = ROOT / "public", "https://buildwithblood.com"
 SHEET = "1MrBa6MlUSsBdeMNweAze9XMQ8JXirI7nEfKMMQx86dk"
 TABS = ("Builds Directory", "Standout Benchmarks")
+JOIN_POST = os.environ.get("JOIN_POST", "")  # link of the X post where people share builds; the closing section stays hidden while this is empty
 CARD_VERSION = "2"  # raise to redraw every preview image
 e = lambda s: html.escape(str(s), quote=True)
 ld = lambda o: '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
@@ -161,7 +163,7 @@ PRERENDER = ["kick", "kpis", "tiles", "types", "list", "mcat", "mtype", "msrc", 
 async def main():
     a = argparse.ArgumentParser(); a.add_argument("--xlsx"); a = a.parse_args()
     snap = snapshot(*(from_xlsx(a.xlsx) if a.xlsx else from_sheet()))
-    tpl = (ROOT / "src/template.html").read_text().replace("__DATA__", snap)
+    tpl = (ROOT / "src/template.html").read_text().replace("__DATA__", snap).replace("__JOIN_HIDDEN__", "" if JOIN_POST else " hidden").replace("__JOIN_POST__", JOIN_POST)
     cache_file = ROOT / "tools/cards.json"
     cache = json.loads(cache_file.read_text()) if cache_file.exists() else {}
     for d in ("build", "og"):

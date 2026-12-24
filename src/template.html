@@ -290,6 +290,26 @@ td.m{color:var(--cream);min-width:210px}td .sum,td .cav{max-width:75ch;margin-to
 </style>
 <section id="builders"><div class="wrap"><h2>builders</h2><p class="lede">Sorted by X followers. Pick a project to see it in the directory.</p>
 <div class="people n" id="people"></div><button class="ghost more" id="pmore"></button></div></section>
+
+<style>
+.join{position:relative;overflow:hidden;padding:0;border-top:1px solid var(--rule)}
+.join canvas{position:absolute;inset:0;width:100%;height:100%}
+.join .wrap{position:relative;padding-top:clamp(56px,6vw,96px);pointer-events:none}.join .wrap a{pointer-events:auto}
+.join h2{font:400 min(11.4vw,156px)/1 var(--display);text-transform:uppercase;color:var(--cream);letter-spacing:-.005em}
+.join h2 span{color:var(--red);display:block}
+.join .sub{max-width:46ch}
+.join .go{display:inline-flex;align-items:center;min-height:54px;margin-top:26px;padding:0 24px;background:var(--red);color:#fff;border-radius:2px;box-shadow:0 3px #7d1b2b;font-size:16px;font-weight:500;transition:background-color .15s,transform .1s,box-shadow .1s}
+.join .go:hover{background:#c91a34;color:#fff}.join .go:active{transform:translateY(3px);box-shadow:0 0 #7d1b2b}
+.join .pit{height:clamp(270px,36vh,360px)}
+@media(max-width:720px){.join h2{font-size:17.5vw}.join .pit{height:270px}.join .go{width:100%;justify-content:center;padding:0 12px;font-size:15px}}
+</style>
+<section class="join" id="join"__JOIN_HIDDEN__><canvas id="jc" aria-hidden="true"></canvas>
+<div class="wrap"><h2>Built something <span>in Blood?</span></h2>
+<p class="sub">Want to share it? Comment under this post with your build, and we'll add the coolest ones here.</p>
+<a class="go" id="jgo" href="__JOIN_POST__" target="_blank" rel="noopener noreferrer">comment under this post ↗</a>
+<div class="pit" id="pit"></div></div>
+<a class="buoy" id="jb" href="__JOIN_POST__" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><b>your build</b><span>could be right here</span></a>
+</section>
 </main>
 <dialog id="dlg" aria-labelledby="dname"><div class="dtop"><span>featured build</span><button id="dclose">close ✕</button></div>
 <div class="dbody"><div><img class="shot" id="dshot" alt=""><div class="as" role="group" aria-label="Who is posting"><button class="chip" data-as="me">I built this</button><button class="chip" data-as="fan">I'm sharing it</button></div>
@@ -755,6 +775,57 @@ $('buoys').addEventListener('pointerout',e=>{const f=floats.find(f=>f.el.contain
 const heroSeen=new IntersectionObserver(es=>{onscreen=es.at(-1).isIntersecting;run()});
 let sized=0;const heroSize=new ResizeObserver(()=>{const w=hero.clientWidth*1e4+hero.clientHeight;if(w!==sized){sized=w;size();run()}});
 
+/* ---------- closing call: the hero's pool again, with the mascot afloat and one empty spot for the reader's build */
+const join=$('join'),jc=$('jc'),jx=jc.getContext('2d'),J={W:0,H:0,cw:8,ch:15,cols:0,rows:0,base:0,h:[],v:[],bits:[],drop:null,t:0,next:50,y:0,vy:0,on:false,raf:0,then:0,P:6,mx:0,bx:0,air:false};
+function jsize(){
+  const r=join.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);if(!r.width)return;const sm=r.width<=720;J.W=r.width;J.H=r.height;
+  jc.width=J.W*dpr;jc.height=J.H*dpr;jx.setTransform(dpr,0,0,dpr,0,0);const fs=sm?11:13;J.ch=sm?13:15;jx.font=`500 ${fs}px "IBM Plex Mono",ui-monospace,monospace`;jx.textBaseline='top';J.cw=jx.measureText('MMMMMMMMMM').width/10;
+  J.cols=Math.ceil(J.W/J.cw)+1;J.rows=Math.ceil(J.H/J.ch);const p=$('pit').getBoundingClientRect();J.top=p.top-r.top;J.base=(J.top+p.height*.55)/J.ch;
+  J.h=new Float32Array(J.cols);J.v=new Float32Array(J.cols);J.P=sm?5:7;J.mx=J.W*(sm?.24:.7);J.bx=J.W*(sm?.7:.86);J.bits=[];J.drop=null;
+}
+const jsurf=x=>{const i=Math.max(0,Math.min(J.cols-1,x|0));return J.base+J.h[i]+Math.sin(x*.045+J.t*.035)*.55+Math.sin(x*.11-J.t*.05)*.25};
+const jpush=(x,r,f)=>{for(let i=-r;i<=r;i++){const k=(x|0)+i;if(k>=0&&k<J.cols)J.v[k]+=f*(1-Math.abs(i)/(r+1))}};
+const splash=(x,n)=>{for(let i=0;i<n;i++)J.bits.push({x,y:J.base-1,vx:(Math.random()-.5)*1.7,vy:-.4-Math.random()*.8})};
+const hopUp=()=>{if(!calm.matches&&J.y===0)J.vy=J.P*1.15};
+function jstep(){
+  J.t++;const{h,v,cols}=J;
+  for(let k=0;k<2;k++){for(let i=0;i<cols;i++){const l=h[i?i-1:0],r=h[i<cols-1?i+1:i];v[i]=(v[i]+(l+r-2*h[i])*.22-h[i]*.006)*.982}for(let i=0;i<cols;i++)h[i]=Math.max(-5,Math.min(5,h[i]+v[i]*.6))}
+  if(J.vy||J.y>0){J.y+=J.vy;J.vy-=J.P*.085;if(J.y<=0){J.y=0;J.vy=0;jpush(J.mx/J.cw,7,1.3);splash(J.mx/J.cw,14)}}
+  if(J.t>=J.next&&!J.drop){J.drop={x:(.08+Math.random()*.84)*cols,y:J.top/J.ch+1,vy:0};J.next=J.t+70+Math.random()*70}
+  if(J.drop){const d=J.drop;d.vy=Math.min(1.5,d.vy+.045);d.y+=d.vy;if(d.y>=jsurf(d.x)-.5){jpush(d.x,5,1.1);splash(d.x,10);if(Math.abs(d.x*J.cw-J.mx)<J.W*.14)hopUp();J.drop=null}}
+  J.bits=J.bits.filter(p=>{p.vy+=.06;p.x+=p.vx;p.y+=p.vy;return p.y<jsurf(p.x)});
+}
+function jpaint(){
+  const{cw,ch,cols,rows,base,t,P}=J,n=text.length;if(!cols)return;jx.clearRect(0,0,J.W,J.H);
+  const tilt=x=>Math.atan((jsurf(x/cw+5)-jsurf(x/cw-5))*ch/(10*cw))*.5;
+  // the mascot floats waist-deep: it is drawn first, then the pool goes over its feet
+  const up=J.y>0,s0=jsurf(J.mx/cw)*ch,shut=t>9&&t%130<5,w=16*P;
+  jx.save();jx.translate(J.mx,s0+(up?0:P*.5)-J.y);jx.rotate(up?0:tilt(J.mx));
+  if(up)for(const q of[0,1]){const f=q?2.5:-4;jx.fillStyle='#8f1528';jx.fillRect(f*P,-3.4*P,P*1.4,P*1.8);jx.fillStyle='#ff4057';jx.fillRect(f*P,-1.9*P,P*2.2,P*.9)}
+  const y0=-(SPRITE.length+(up?3:0))*P;SPRITE.forEach((row,j)=>{for(let i=0;i<16;i++){let c=row[i];if(c==='.')continue;if(shut&&(c==='W'||c==='E'))c=j===8?'D':'R';jx.fillStyle=INK[c];jx.fillRect(i*P-w/2,y0+j*P,P+.9,P+.9)}});
+  jx.restore();
+  const T=COLORS.map(()=>({}));
+  for(let x=0;x<cols;x++){const s=jsurf(x),y0=Math.max(0,Math.ceil(s)+1);
+    jx.fillStyle='#090909';jx.fillRect(x*cw,s*ch,cw+1,J.H);
+    jx.fillStyle=COLORS[0];jx.fillRect(x*cw,s*ch,cw-1,Math.min(y0-s,1.1)*ch);if(y0-s>1.1){jx.fillStyle=COLORS[1];jx.fillRect(x*cw,(s+1.1)*ch+1,cw-1,(y0-s-1.1)*ch-1)}
+    for(let y=y0;y<rows;y++){const dd=(y-s+hash(x,y)*1.5)/(rows-base),l=dd<.17?1:dd<.36?2:dd<.58?3:dd<.82?4:5,c=text[((x+y*37+Math.floor(t*(.05+.02*(y%3))*(y%2?1:-1)))%n+n)%n];if(c!==' ')(T[l][y]??=Array(cols).fill(' '))[x]=c}}
+  T.forEach((q,l)=>{jx.fillStyle=COLORS[l];for(const y in q)jx.fillText(q[y].join(''),0,y*ch)});
+  jx.fillStyle=COLORS[1];if(J.drop){const d=J.drop;[[0,-2],[0,-1],[-1,0],[0,0],[1,0],[-1,1],[0,1],[1,1]].forEach(([a,b])=>jx.fillRect(Math.round(d.x+a)*cw,(d.y+b)*ch,cw-1,ch-1))}
+  for(const p of J.bits)jx.fillRect(p.x*cw,p.y*ch,4,4);
+  const b=$('jb');b.style.transform=`translate(${Math.max(8,Math.min(J.W-b.offsetWidth-8,J.bx-b.offsetWidth/2)).toFixed(1)}px,${(jsurf(J.bx/cw)*ch-b.offsetHeight*.72).toFixed(1)}px) rotate(${(tilt(J.bx)*57).toFixed(2)}deg)`;
+}
+function jloop(t){J.raf=requestAnimationFrame(jloop);if(t-J.then<32)return;J.then=t;jstep();jpaint()}
+function jrun(){cancelAnimationFrame(J.raf);if(calm.matches)jpaint();else if(J.on&&!document.hidden)J.raf=requestAnimationFrame(jloop)}
+function joinStart(){
+  if(join.hidden)return;
+  new IntersectionObserver(es=>{J.on=es.at(-1).isIntersecting;jrun()}).observe(join);
+  let was='';new ResizeObserver(()=>{const k=join.clientWidth+'x'+join.clientHeight;if(k!==was){was=k;jsize();jpaint()}}).observe(join);
+  document.fonts?.ready.then(()=>{jsize();jpaint()});document.addEventListener('visibilitychange',jrun);calm.addEventListener('change',jrun);
+  $('jgo').addEventListener('pointerenter',hopUp);$('jgo').addEventListener('focus',hopUp);
+  join.addEventListener('pointermove',e=>{if(calm.matches)return;const r=join.getBoundingClientRect();if((e.clientY-r.top)/J.ch>J.base-3)jpush((e.clientX-r.left)/J.cw,3,Math.min(.4,Math.abs(e.movementX)*.025))});
+  join.addEventListener('click',e=>{if(calm.matches||e.target.closest('a'))return;const r=join.getBoundingClientRect(),x=(e.clientX-r.left)/J.cw;if((e.clientY-r.top)/J.ch>J.base-3){jpush(x,6,1.7);splash(x,16);hopUp()}});
+}
+
 /* ---------- start */
 const boot=d=>{
   if(d?.F)Object.assign(F,d.F);
@@ -768,6 +839,7 @@ const boot=d=>{
   seenBench.observe($('tiles'));document.addEventListener('visibilitychange',()=>{run();if(!document.hidden&&last&&Date.now()-last>REFRESH_MS)sync()});
   calm.addEventListener('change',()=>{size();run()});
   if(calm.matches)$('tiles').className='tiles';
+  joinStart();
   if(location.hash.startsWith('#build-'))setTimeout(()=>feature(location.hash.slice(1)),60);
   sync();setInterval(()=>{if(!document.hidden&&last)sync()},REFRESH_MS);
 };
