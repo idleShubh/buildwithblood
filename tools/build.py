@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PUB, SITE = ROOT / "public", "https://buildwithblood.com"
 SHEET = "1MrBa6MlUSsBdeMNweAze9XMQ8JXirI7nEfKMMQx86dk"
 TABS = ("Builds Directory", "Standout Benchmarks")
-JOIN_POST = os.environ.get("JOIN_POST", "")  # link of the X post where people share builds; the closing section stays hidden while this is empty
+JOIN_POST = os.environ.get("JOIN_POST", "https://x.com/prasad_pilla")  # link of the X post where people share builds; the closing section stays hidden while this is empty
 CARD_VERSION = "2"  # raise to redraw every preview image
 e = lambda s: html.escape(str(s), quote=True)
 ld = lambda o: '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
