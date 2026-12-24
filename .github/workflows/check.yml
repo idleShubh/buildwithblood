@@ -1,0 +1,15 @@
+name: check link preview
+on: { push: { branches: [check/link-preview] } }
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for ua in "Twitterbot/1.0" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130 Safari/537.36"; do
+            for u in https://buildwithblood.com http://buildwithblood.com https://www.buildwithblood.com "https://buildwithblood.com/?v=2" https://buildwithblood.com/preview.png https://buildwithblood.com/robots.txt https://buildwithblood.com/build/bpip; do
+              echo "RESULT ${ua:0:14} $u $(curl -sL -m 20 -A "$ua" -o /tmp/o -w '%{http_code} %{content_type} %{size_download}B %{time_total}s redirects=%{num_redirects}' "$u") cards=$(grep -ac 'twitter:card' /tmp/o)"
+            done
+          done
+          curl -sI -A Twitterbot/1.0 https://buildwithblood.com/ | sed 's/^/HEAD /'
+          curl -s -A Twitterbot/1.0 https://buildwithblood.com/robots.txt | sed 's/^/ROBOTS /'
