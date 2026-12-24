@@ -118,8 +118,12 @@ h1{font-size:27vw;line-height:.98;white-space:normal}
 .fb{padding:0 0 16px}.fb>p,.fb>h3,.fb>a.go{margin-inline:16px}
 .fb h3{font:700 16px/1.35 var(--mono);color:var(--head);margin-top:16px;margin-bottom:0}
 .fb .sum{margin-top:10px}.fb a.go{display:inline-block;margin-top:12px;font-size:13px;color:var(--cream);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;padding-block:4px}
-.x{height:0;overflow:hidden}.live .x{height:auto}.live .fb{display:none}
-.x iframe{max-width:100%}.x .twitter-tweet{margin:0!important}
+/* a loading post waits unseen on top of the summary: browsers pause embeds that have no size */
+.clip,.dpost{position:relative}.x{position:absolute;inset:0;opacity:0;overflow:hidden;pointer-events:none}
+/* X only offers a navy card. These filters bring it to the site's black; the card in focus gets some colour back */
+.live .x{position:static;opacity:1;pointer-events:auto;filter:saturate(.12) contrast(1.19);transition:filter .35s}.live .fb{display:none}
+.post.on.live .x,.post.live:hover .x,.dpost.live .x{filter:saturate(.45) contrast(1.19)}
+.x iframe{max-width:100%;color-scheme:light;clip-path:inset(2px round 11px)}.x .twitter-tweet{margin:0!important}
 .post>.feat{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line2);padding:13px 16px;font-size:13px;min-height:48px}
 .feat b{font-weight:500;color:var(--cream);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.feat span{color:var(--text2);white-space:nowrap}
 .feat:hover span{color:var(--bright)}
@@ -405,6 +409,8 @@ function parse(raw){
 /* Curated by the makers of bpip, so it gets an early spot in the wall and the pool. Ranks, sorting and numbers are never adjusted. */
 const OURS='https://github.com/tryalan-ai/bpip';
 const early=(list,at)=>{const l=[...list],i=l.findIndex(b=>b.code===OURS);if(i>at)l.splice(at,0,l.splice(i,1)[0]);return l};
+const CLOSER='2135731709739978932'; // the Python parser post closes the wall
+const wallOrder=l=>{const is=b=>b.post.includes(CLOSER);return[...early(l.filter(b=>!is(b)),1),...l.filter(is)]};
 
 /* ---------- state */
 let D={builds:[],bench:[]},rawKey='',benchKind='All',benchAll=false,peopleAll=false;
@@ -568,7 +574,7 @@ const watch=()=>{if(postsNear)wall.querySelectorAll('.post:not([data-on])').forE
 new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();postsNear=true;watch()}},{rootMargin:'600px 0px'}).observe(wall);
 const postHtml=b=>`<article class="post" data-slug="${b.slug}"><div class="clip">${fallback(b)}</div><a class="feat" href="#${b.slug}"><b>${esc(b.name)}</b><span>feature page</span></a></article>`;
 function drawPosts(){
-  const all=early(D.builds.filter(b=>b.post).sort((a,b)=>b.views-a.views),2);
+  const all=wallOrder(D.builds.filter(b=>b.post).sort((a,b)=>b.views-a.views));
   const key=all.map(b=>b.slug+b.post+b.metric+b.sum).join();
   if(key===postKey)return; // unchanged: keep the posts that already loaded
   postKey=key;fits.disconnect();wall.innerHTML=all.map(postHtml).join('');wall.scrollLeft=0;measure();
