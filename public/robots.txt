@@ -1,0 +1,6 @@
+# Search engines and AI agents are welcome. Plain-text version: https://buildwithblood.com/llms.txt
+User-agent: *
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+
+Sitemap: https://buildwithblood.com/sitemap.xml

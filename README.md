@@ -8,7 +8,9 @@ Curated by [@prasad_pilla](https://x.com/prasad_pilla) and the team behind [bpip
 
 ## Updating the directory
 
-Edit the [Google Sheet](https://docs.google.com/spreadsheets/d/1MrBa6MlUSsBdeMNweAze9XMQ8JXirI7nEfKMMQx86dk/edit). No deploy needed: the site reads it on every visit and checks again every 5 minutes.
+Edit the [Google Sheet](https://docs.google.com/spreadsheets/d/1MrBa6MlUSsBdeMNweAze9XMQ8JXirI7nEfKMMQx86dk/edit). The home page reads it on every visit and checks again every 5 minutes, so edits show up without a deploy.
+
+The pre-built parts (build pages, preview images, `llms.txt`, `builds.json`, `sitemap.xml`) are refreshed from the sheet every 6 hours by `.github/workflows/refresh.yml`. To refresh them right away, run that workflow from the repo's Actions tab.
 
 Keep these as they are, because the site finds the data by name:
 
@@ -16,15 +18,13 @@ Keep these as they are, because the site finds the data by name:
 - the column headers (columns can be moved)
 - the sheet's sharing, set to anyone with the link can view
 
-If the sheet can't be reached, visitors see the copy saved inside `public/index.html`.
-
 ## Changing the site
 
-Everything is in `public/index.html`: styles, markup and script, with no build step. `public/og.png` is the image shown when the link is shared.
-
-Preview it locally:
+Edit `src/template.html` (the home page) or `tools/build.py` (build pages, metadata, agent files). Don't edit files in `public/` by hand, they are generated. The one exception is `public/og.png`, the home page's preview image.
 
 ```sh
+pip install playwright && playwright install chromium
+python tools/build.py
 npx wrangler dev
 ```
 
