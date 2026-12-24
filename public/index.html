@@ -26,7 +26,7 @@ html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:clamp(15px,14px + .1vw,16px)/1.65 var(--mono);overflow-x:clip}
 ::selection{background:var(--red);color:#fff}
 a{color:var(--text);text-decoration:none;transition:color .15s}a:hover{color:var(--bright)}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button,input,select{font:inherit;color:inherit}a,button,select,[data-go],tr.fold{cursor:pointer}button:disabled{cursor:default}input[type=search]{cursor:text}input::-webkit-search-cancel-button{cursor:pointer}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .wrap{max-width:calc(1240px + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
 .n{font-variant-numeric:tabular-nums lining-nums}
@@ -463,7 +463,7 @@ function drawBench(){
     const k=b.x>1?1/b.x:0;
     const bars=k?`<div class="bars"><div>${esc(b.before)}<i style="--w:100%;--k:1"></i></div><div class="a">${esc(b.after)}<i style="--w:${(k*100).toFixed(2)}%;--k:${k.toFixed(3)}"></i></div></div>`:`<div class="bars"><div class="a">Built from scratch, so there is no before.</div></div>`;
     const hit=D.builds.find(x=>x.name===b.name);
-    return`<article class="tile"><div class="f n">${esc(big)}<small>${esc(rest)}</small></div>${bars}<h3>${hit?`<a href="#${hit.slug}">${esc(b.name)}</a>`:esc(b.name)}</h3><p>${esc(b.who)}</p><p>${arrow(b.src)}</p><p class="why">${esc(b.note)}</p><div class="ft"><span class="tag" style="color:${KIND[b.kind]||'#a2a2a2'}">${esc(b.kind)}</span>${link(b.post,'X post ↗')}</div></article>`}).join('');
+    return`<article class="tile"${hit?` data-go="${hit.slug}"`:''}><div class="f n">${esc(big)}<small>${esc(rest)}</small></div>${bars}<h3>${hit?`<a href="#${hit.slug}">${esc(b.name)}</a>`:esc(b.name)}</h3><p>${esc(b.who)}</p><p>${arrow(b.src)}</p><p class="why">${esc(b.note)}</p><div class="ft"><span class="tag" style="color:${KIND[b.kind]||'#a2a2a2'}">${esc(b.kind)}</span>${link(b.post,'X post ↗')}</div></article>`}).join('');
   const m=$('bmore');m.hidden=benchKind!=='All'||D.bench.length<=8;m.textContent=benchAll?'show fewer':`show all ${D.bench.length} benchmarks`;
 }
 
@@ -477,9 +477,9 @@ function matches(){
 const links=b=>link(b.post,'X post ↗')+link(b.code,/github\.com|gitlab\.com/.test(b.code)?'code ↗':'demo ↗')+link(b.demo,'demo ↗');
 const repo=b=>(b.code.match(/^https:\/\/github\.com\/[^\/]+\/[^\/?#]+/)||[])[0]||'';
 const from=b=>b.lang==='From scratch'?'built from scratch':(b.lang==='Not stated'?'source not stated':esc(b.src))+' <span class="arr">→</span> Blood';
-const card=b=>`<article class="card" id="${b.slug}"><div class="badges"><span class="n">#${b.rank} <span class="t">${esc(b.type.toLowerCase())}</span></span><span>${esc(b.cat)}</span></div><h3><a href="#${b.slug}">${esc(b.name)}</a></h3><p class="by n">${esc(b.builder)} <a href="${esc(b.profile)}" target="_blank" rel="noopener noreferrer">${esc(b.handle)}</a>, ${plural(b.followers,'follower')}</p><p class="met n${b.metric.length<=30?' big':''}">${arrow(b.metric)}</p><p class="from">${from(b)}</p><p class="sum">${esc(b.sum)}</p>${b.note?`<p class="cav">note: ${esc(b.note)}</p>`:''}<footer><div class="n"><span><b>${fmt(b.views)}</b> views, <b>${fmt(b.likes)}</b> likes</span><span class="links">${links(b)}</span></div><a class="cta" href="#${b.slug}"><span>see the post, share the card</span><span class="arr">+</span></a></footer></article>`;
+const card=b=>`<article class="card" id="${b.slug}" data-go="${b.slug}"><div class="badges"><span class="n">#${b.rank} <span class="t">${esc(b.type.toLowerCase())}</span></span><span>${esc(b.cat)}</span></div><h3><a href="#${b.slug}">${esc(b.name)}</a></h3><p class="by n">${esc(b.builder)} <a href="${esc(b.profile)}" target="_blank" rel="noopener noreferrer">${esc(b.handle)}</a>, ${plural(b.followers,'follower')}</p><p class="met n${b.metric.length<=30?' big':''}">${arrow(b.metric)}</p><p class="from">${from(b)}</p><p class="sum">${esc(b.sum)}</p>${b.note?`<p class="cav">note: ${esc(b.note)}</p>`:''}<footer><div class="n"><span><b>${fmt(b.views)}</b> views, <b>${fmt(b.likes)}</b> likes</span><span class="links">${links(b)}</span></div><a class="cta" href="#${b.slug}"><span>see the post, share the card</span><span class="arr">+</span></a></footer></article>`;
 const COLS=[['#','rank',1],['project','name'],['builder','handle'],['type','type'],['category','cat'],['source','src'],['headline metric'],['views','views',1],['likes','likes',1],['links']];
-const row=b=>`<tr id="${b.slug}"><td class="r">${b.rank}</td><td><button class="open" aria-expanded="false">${esc(b.name)}</button></td><td>${esc(b.builder)}<br><a href="${esc(b.profile)}" target="_blank" rel="noopener noreferrer">${esc(b.handle)}</a></td><td>${esc(b.type)}</td><td>${esc(b.cat)}</td><td>${esc(b.src)}</td><td class="m">${arrow(b.metric)}</td><td class="r">${fmt(b.views)}</td><td class="r">${fmt(b.likes)}</td><td><span class="tl">${links(b)}<a href="#${b.slug}">share</a></span></td></tr><tr hidden><td></td><td colspan="9"><p class="sum">${esc(b.sum)}</p>${b.note?`<p class="cav">note: ${esc(b.note)}</p>`:''}</td></tr>`;
+const row=b=>`<tr id="${b.slug}" class="fold"><td class="r">${b.rank}</td><td><button class="open" aria-expanded="false">${esc(b.name)}</button></td><td>${esc(b.builder)}<br><a href="${esc(b.profile)}" target="_blank" rel="noopener noreferrer">${esc(b.handle)}</a></td><td>${esc(b.type)}</td><td>${esc(b.cat)}</td><td>${esc(b.src)}</td><td class="m">${arrow(b.metric)}</td><td class="r">${fmt(b.views)}</td><td class="r">${fmt(b.likes)}</td><td><span class="tl">${links(b)}<a href="#${b.slug}">share</a></span></td></tr><tr hidden><td></td><td colspan="9"><p class="sum">${esc(b.sum)}</p>${b.note?`<p class="cav">note: ${esc(b.note)}</p>`:''}</td></tr>`;
 function drawList(){
   const l=matches(),tableView=F.view==='table'&&!phone.matches;
   $('list').innerHTML=!l.length?`<div class="none">No builds match these filters.<br><button class="reset" data-reset>reset filters</button></div>`:
@@ -520,12 +520,15 @@ $('types').onclick=e=>{const c=e.target.closest('[data-type]');if(c)set({type:c.
 $('bchips').onclick=e=>{const c=e.target.closest('[data-kind]');if(!c)return;benchKind=c.dataset.kind;drawBench();race();$('bchips').querySelector('[aria-pressed=true]')?.focus()};
 $('bmore').onclick=()=>{benchAll=!benchAll;drawBench();if(!benchAll)$('benchmarks').scrollIntoView()};
 $('pmore').onclick=()=>{peopleAll=!peopleAll;drawPeople();if(!peopleAll)$('builders').scrollIntoView()};
-$('list').onclick=e=>{const s=e.target.closest('[data-sort]'),o=e.target.closest('.open');if(s){const k=s.dataset.sort;sortBy(k);$('list').querySelector(`[data-sort="${k}"]`)?.focus()}else if(o){const r=o.closest('tr').nextElementSibling;r.hidden=!r.hidden;o.setAttribute('aria-expanded',!r.hidden)}else if(e.target.closest('[data-reset]'))reset()};
+$('list').onclick=e=>{const s=e.target.closest('[data-sort]'),o=e.target.closest('.open');if(s){const k=s.dataset.sort;sortBy(k);$('list').querySelector(`[data-sort="${k}"]`)?.focus()}else if(o){const r=o.closest('tr').nextElementSibling;r.hidden=!r.hidden;o.setAttribute('aria-expanded',!r.hidden)}else if(e.target.closest('[data-reset]'))reset();else if(!e.target.closest('a')&&!picking())e.target.closest('tr.fold')?.querySelector('.open').click()};
 $('mix').onclick=e=>{const b=e.target.closest('.bar');if(b&&'more'in b.dataset){$('builds').scrollIntoView();$('src').focus({preventScroll:true})}else if(b)set({q:'',type:'All',cat:'',src:'',[b.dataset.key]:b.dataset.val},true)};
 $('people').onclick=e=>{const b=e.target.closest('[data-handle]');if(b)set({q:b.dataset.handle,type:'All',cat:'',src:''},true)};
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus()}});
 phone.addEventListener('change',drawList);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#build-"]');if(a){e.preventDefault();const id=a.getAttribute('href').slice(1);try{history.replaceState(null,'','#'+id)}catch{}feature(id)}});
+/* whole cards open their feature page, except on their own links and buttons or while selecting text */
+const picking=()=>!!String(getSelection());
+document.addEventListener('click',e=>{const c=e.target.closest('[data-go]');if(!c||e.target.closest('a,button,select,input')||picking())return;const id=c.dataset.go;try{history.replaceState(null,'','#'+id)}catch{}feature(id)});
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#build-'))feature(location.hash.slice(1))});
 
 /* bars grow at one shared speed, so the shorter one finishes first */
@@ -582,7 +585,7 @@ const fits=new ResizeObserver(es=>es.forEach(e=>{const c=e.target.closest('.clip
 const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);const b=D.builds.find(x=>x.slug===e.target.dataset.slug);if(b)embed(e.target,b)}}),{root:wall,rootMargin:'0px 500px'});
 const watch=()=>{if(postsNear)wall.querySelectorAll('.post:not([data-on])').forEach(p=>near.observe(p))};
 new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();postsNear=true;watch()}},{rootMargin:'600px 0px'}).observe(wall);
-const postHtml=b=>`<article class="post" data-slug="${b.slug}"><div class="clip">${fallback(b)}</div><a class="feat" href="#${b.slug}"><b>${esc(b.name)}</b><span>feature page</span></a></article>`;
+const postHtml=b=>`<article class="post" data-slug="${b.slug}" data-go="${b.slug}"><div class="clip">${fallback(b)}</div><a class="feat" href="#${b.slug}"><b>${esc(b.name)}</b><span>feature page</span></a></article>`;
 function drawPosts(){
   const all=wallOrder(D.builds.filter(b=>b.post).sort((a,b)=>b.views-a.views));
   const key=all.map(b=>b.slug+b.post+b.metric+b.sum).join();
