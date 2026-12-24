@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PUB, SITE = ROOT / "public", "https://buildwithblood.com"
 SHEET = "1MrBa6MlUSsBdeMNweAze9XMQ8JXirI7nEfKMMQx86dk"
 TABS = ("Builds Directory", "Standout Benchmarks")
-CARD_VERSION = "1"  # raise to redraw every preview image
+CARD_VERSION = "2"  # raise to redraw every preview image
 e = lambda s: html.escape(str(s), quote=True)
 ld = lambda o: '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
 num = lambda n: f"{n:,}"
@@ -118,7 +118,7 @@ def shell(head, body):
 
 
 def build_page(b, builds, as_of):
-    img = f"/og{path(b)[6:]}.png"
+    img = f"/og{path(b)[6:]}.png?v={CARD_VERSION}"  # a new address makes apps fetch the redrawn image
     alt = f"{b['name']}, {b['metric']}. Built by {b['builder']}. Featured in Built with Blood."
     title = clip(f"{b['name']}: {b['metric']}", 62) + " | Built with Blood"
     handle = f'<meta name="twitter:creator" content="{e(b["handle"])}">'

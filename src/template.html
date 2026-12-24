@@ -118,7 +118,7 @@ h1{font-size:27vw;line-height:.98;white-space:normal}
 .clip,.dpost{position:relative}.x{position:absolute;inset:0;opacity:0;overflow:hidden;pointer-events:none}
 /* X only offers a navy card, so the filters pull it to the site's black.
    In the wall the mascot is the light: the card under it is lit and in colour, the rest stay dull and dark */
-.live .x{position:static;opacity:1;pointer-events:auto;filter:saturate(1) contrast(1.24)}.live .fb{display:none}
+.live .x{position:static;opacity:1;pointer-events:auto;filter:saturate(.45) contrast(1.19)}.live .fb{display:none}
 .wall .live .x{filter:saturate(.1) contrast(1.19) brightness(.64);transition:filter .45s}
 .wall .fb{filter:saturate(.35) brightness(.66);transition:filter .45s}
 .wall .on.live .x{filter:saturate(1.15) contrast(1.24) brightness(1.04);animation:lamp .55s}
@@ -477,8 +477,8 @@ function drawCard(b,c,scale=1,H=900){
   c.width=1600*scale;c.height=H*scale;const g=c.getContext('2d');g.scale(scale,scale);
   const A='"Anton",Impact,sans-serif',M='"IBM Plex Mono",ui-monospace,monospace',seed=[...b.slug].reduce((n,x)=>(n*31+x.charCodeAt(0))%9973,7);
   g.fillStyle='#090909';g.fillRect(0,0,1600,H);g.textBaseline='alphabetic';
-  g.fillStyle='#dc1f3a';g.beginPath();g.moveTo(96,66);g.lineTo(114,66);g.lineTo(100,108);g.lineTo(82,108);g.fill();
-  g.fillStyle='#fff3ec';g.font=`400 44px ${A}`;g.fillText('BUILT WITH BLOOD',132,106);
+  g.fillStyle='#dc1f3a';g.beginPath();g.moveTo(98,58);g.lineTo(119,58);g.lineTo(103,110);g.lineTo(82,110);g.fill();
+  g.fillStyle='#fff3ec';g.font=`400 56px ${A}`;g.fillText('BuildWithBlood.com',140,109);
   g.textAlign='right';g.font=`500 30px ${M}`;g.fillStyle='#e6e6e6';g.fillText(b.handle,1520,99);g.textAlign='left';
   const name=short(b).toUpperCase();let fs=300,ls;
   for(;fs>84;fs-=6){g.font=`400 ${fs}px ${A}`;ls=wrapText(g,name,1440,3);if(ls.every(l=>g.measureText(l).width<=1440)&&ls.length*fs*1.06<=(ls.length>1?330:320))break}
