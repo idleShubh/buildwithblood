@@ -108,7 +108,7 @@ h1{font-size:27vw;line-height:.98;white-space:normal}
 .track{--air:92px;position:relative}.track #runner{position:absolute;left:0;top:0;width:100%;height:calc(var(--air) + 26px);pointer-events:none}
 .wall .post.on{border-color:var(--red)}.wall .post.on .feat span{color:var(--cream)}
 @keyframes dip{35%{transform:translateY(4px)}}.wall .post.dip{animation:dip .28s ease-out}
-.wall{--side:max(var(--gutter),calc(50% - 620px));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--air) var(--side) 14px;scroll-padding-inline:var(--side);overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--outline) transparent}
+.wall{--side:max(var(--gutter),calc(50% - 620px));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--air) var(--side) 46px;scroll-padding-inline:var(--side);overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--outline) transparent}
 .wall .post{flex:0 0 min(400px,86%);height:600px;scroll-snap-align:start;display:flex;flex-direction:column}
 .clip{flex:1;overflow:hidden;position:relative}
 .clip.cut::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--surface));pointer-events:none}
@@ -120,9 +120,19 @@ h1{font-size:27vw;line-height:.98;white-space:normal}
 .fb .sum{margin-top:10px}.fb a.go{display:inline-block;margin-top:12px;font-size:13px;color:var(--cream);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;padding-block:4px}
 /* a loading post waits unseen on top of the summary: browsers pause embeds that have no size */
 .clip,.dpost{position:relative}.x{position:absolute;inset:0;opacity:0;overflow:hidden;pointer-events:none}
-/* X only offers a navy card. These filters bring it to the site's black; the card in focus gets some colour back */
-.live .x{position:static;opacity:1;pointer-events:auto;filter:saturate(.12) contrast(1.19);transition:filter .35s}.live .fb{display:none}
-.post.on.live .x,.post.live:hover .x,.dpost.live .x{filter:saturate(.45) contrast(1.19)}
+/* X only offers a navy card, so the filters pull it to the site's black.
+   In the wall the mascot is the light: the card under it is lit and in colour, the rest stay dull and dark */
+.live .x{position:static;opacity:1;pointer-events:auto;filter:saturate(1) contrast(1.24)}.live .fb{display:none}
+.wall .live .x{filter:saturate(.1) contrast(1.19) brightness(.64);transition:filter .45s}
+.wall .fb{filter:saturate(.35) brightness(.66);transition:filter .45s}
+.wall .on.live .x{filter:saturate(1.15) contrast(1.24) brightness(1.04);animation:lamp .55s}
+.wall .on .fb{filter:none}
+@keyframes lamp{0%{filter:saturate(.1) contrast(1.19) brightness(.64)}22%{filter:saturate(1.3) contrast(1.24) brightness(1.3)}38%{filter:saturate(.5) contrast(1.2) brightness(.7)}100%{filter:saturate(1.15) contrast(1.24) brightness(1.04)}}
+.clip::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .45s;mix-blend-mode:screen;background:radial-gradient(420px 380px at var(--lx,50%) -30px,rgba(255,64,87,.5),rgba(220,31,58,.17) 48%,rgba(96,18,34,.3) 88%)}
+.on .clip::before{opacity:1}
+.wall .post{transition:border-color .3s,box-shadow .45s}.wall .post.on{box-shadow:0 0 0 1px var(--red),0 0 46px -6px rgba(220,31,58,.6)}
+.wall .feat{opacity:.6;transition:opacity .45s}.wall .on .feat{opacity:1}
+@media(prefers-reduced-motion:reduce){.wall .live .x,.wall .fb{filter:saturate(.7) contrast(1.2)}.wall .feat{opacity:1}}
 .x iframe{max-width:100%;color-scheme:light;clip-path:inset(2px round 11px)}.x .twitter-tweet{margin:0!important}
 .post>.feat{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line2);padding:13px 16px;font-size:13px;min-height:48px}
 .feat b{font-weight:500;color:var(--cream);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.feat span{color:var(--text2);white-space:nowrap}
@@ -620,6 +630,7 @@ function runnerStep(){
   painted=Math.max(painted,wx);
   const up=lift(wx),c=cardAt(wx);
   if(c!==onCard){onCard=c;[...wall.children].forEach((p,i)=>p.classList.toggle('on',i===c))}
+  wall.children[c].style.setProperty('--lx',(wx-G.x0-c*G.step).toFixed(0)+'px');
   if(wasAir&&up<=0){const el=wall.children[c];el.classList.remove('dip');void el.offsetWidth;el.classList.add('dip');for(let i=0;i<7;i++)spray.push({x:wx+(Math.random()-.5)*20,y:0,vx:(Math.random()-.5)*3.4,vy:-1.4-Math.random()*2.2})}
   wasAir=up>0;
   if(Math.abs(vel)>3&&!up&&clock%4===0)spray.push({x:wx-face*G.px*5,y:-2,vx:-face*(.4+Math.random()*1.4),vy:-.8-Math.random()*1.3});
