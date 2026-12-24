@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Built with Blood</title>
+<meta name="claude:search" content="Independent community directory of projects built with the Blood programming language. Search, filter and sort every build as cards or a table, compare before and after benchmarks, browse the builders, see the original X posts, and open a feature page for each build with a share image. Near-black page with blood-red accents, monospace text an animated pool of blood drawn in letters, and a pixel mascot that runs across the posts.">
+<meta name="description" content="What people are rewriting and building from scratch in Blood, with the before/after numbers. Independent community directory.">
+<link rel="canonical" href="https://buildwithblood.com/"><meta property="og:url" content="https://buildwithblood.com/"><meta property="og:type" content="website"><meta property="og:image" content="https://buildwithblood.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://buildwithblood.com/og.png">
+<meta property="og:title" content="Built with Blood"><meta property="og:description" content="What people are rewriting and building from scratch in Blood, with the before/after numbers."><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090909">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23090909' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23dc1f3a' d='M9 2h4L7 14H3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--bg:#090909;--surface:#0c0c0c;--surface2:#141414;--red:#dc1f3a;--bright:#ff4057;--kick:#e8324c;--focus:#f23652;
+--rose:#c08a9b;--outline:#4c1f2e;--deep:#4b1a26;--cream:#fff3ec;--head:#f2f2f2;--text:#e6e6e6;--text2:#a2a2a2;--muted:#8a8a8a;
+--rule:#262626;--line:#1c1c1c;--line2:#222;
+--display:"Anton",Impact,"Arial Narrow Bold",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+--gutter:clamp(16px,4vw,48px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font:clamp(15px,14px + .1vw,16px)/1.65 var(--mono);overflow-x:clip}
+::selection{background:var(--red);color:#fff}
+a{color:var(--text);text-decoration:none;transition:color .15s}a:hover{color:var(--bright)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:calc(1240px + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+.n{font-variant-numeric:tabular-nums lining-nums}
+h2{font:500 clamp(24px,2.6vw,34px)/1.2 var(--mono);letter-spacing:.02em;color:var(--head);margin:0}
+.lede{color:var(--text2);font-size:14px;margin:8px 0 0;max-width:68ch}
+section{padding-block:clamp(56px,6vw,96px)}
+.ghost{background:none;border:1px solid var(--rule);border-radius:2px;padding:11px 18px;font-size:13px;min-height:44px;transition:color .15s,border-color .15s}
+.ghost:hover{border-color:var(--red);color:var(--cream)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:none;border:1px solid var(--line2);border-radius:999px;color:var(--text2);font-size:13px;padding:0 14px;min-height:36px;transition:color .15s,border-color .15s,background-color .15s}
+.chip:hover{border-color:var(--outline);color:var(--cream)}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--red);color:var(--cream)}
+.chip i{font-style:normal;opacity:.65;margin-inline-start:6px}
+.arr{color:var(--red)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(pointer:coarse){.chip{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:60px}
+.mark{font:400 21px/1 var(--display);color:var(--cream);text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mark::before{content:"";width:9px;height:20px;background:var(--red);transform:skewX(-18deg)}
+.top nav{display:flex;gap:24px;font-size:13px;align-items:center}.top nav a{padding-block:12px}
+.top nav .star{border:1px solid var(--rule);border-radius:2px;padding:7px 12px;white-space:nowrap;transition:color .15s,border-color .15s}.top nav .star:hover{border-color:var(--red);color:var(--cream)}
+@media(max-width:900px){.top nav .out{display:none}}
+@media(max-width:720px){.top nav a:not(.star){display:none}.top nav .star{padding:10px 12px}}
+</style>
+<header class="top"><div class="wrap">
+<a class="mark" href="#top" aria-label="Built with Blood, back to top">Built with Blood</a>
+<nav aria-label="Sections"><a href="#posts">posts</a><a href="#benchmarks">benchmarks</a><a href="#builds">builds</a><a href="#builders">builders</a><a class="out" href="https://blood-lang.org/" target="_blank" rel="noopener noreferrer">blood-lang.org ↗</a><a class="star" href="https://github.com/tryalan-ai/bpip" target="_blank" rel="noopener noreferrer" aria-label="Star bpip on GitHub"><span class="arr">★</span> star bpip</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:0;border-bottom:1px solid var(--rule)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-top:clamp(24px,3.4vw,44px);pointer-events:none}
+.kick{color:var(--kick);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin:0}
+h1{font:400 min(13.1vw,178px)/1 var(--display);text-transform:uppercase;color:var(--cream);margin:10px 0 0;letter-spacing:-.005em;white-space:nowrap}
+h1 span{color:var(--red)}
+.sub{font-size:clamp(15px,1.4vw,18px);line-height:1.55;color:var(--text);max-width:42ch;margin:18px 0 0}
+.pool{height:clamp(300px,42vh,430px)}
+.buoy{position:absolute;left:0;top:0;display:block;max-width:min(250px,60vw);padding:6px 11px 7px;background:var(--bg);border:1px solid var(--outline);border-radius:2px;box-shadow:0 2px var(--outline);font-size:12.5px;line-height:1.35;will-change:transform;white-space:nowrap}
+.buoy b,.buoy>span{display:block;overflow:hidden;text-overflow:ellipsis}
+.buoy b{font-weight:500;color:var(--cream)}.buoy>span{color:var(--text2)}
+.buoy:hover{border-color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin:0}
+.kpis div{padding:22px 20px 24px;border-left:1px solid var(--line2)}
+.kpis div:first-child{border:0;padding-left:0}
+.kpis dt{font-size:13px;color:var(--muted);line-height:1.45}
+.kpis dd{margin:0 0 6px;font:400 clamp(34px,4.4vw,58px)/1 var(--display);color:var(--cream);letter-spacing:.01em}
+.kpis div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+@media(max-width:720px){
+h1{font-size:27vw;line-height:.98;white-space:normal}
+.kpis{grid-template-columns:1fr 1fr}.kpis div{padding:18px 16px}
+.kpis div:nth-child(odd){border-left:0;padding-left:0}.kpis div:nth-child(n+3){border-top:1px solid var(--line2)}
+.pool{height:320px}}
+</style>
+<main id="top">
+<div class="hero" id="hero">
+<canvas id="blood" aria-hidden="true"></canvas>
+<div class="wrap"><p class="kick" id="kick">Community builds</p>
+<h1>Built with <span>Blood</span></h1>
+<p class="sub" id="sub">What people are rewriting and building from scratch in Blood — with the before/after numbers.</p>
+<div class="pool" id="pool"></div></div>
+<div id="buoys" aria-hidden="true"></div>
+</div>
+<div class="wrap"><dl class="kpis n" id="kpis"></dl></div>
+
+<style>
+#posts{border-top:1px solid var(--rule)}
+.phead{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.nav2{display:flex;gap:8px;flex:none}.nav2 button{width:46px;height:46px;background:none;border:1px solid var(--rule);border-radius:2px;font-size:18px;line-height:1;transition:color .15s,border-color .15s}
+.nav2 button:hover:not(:disabled){border-color:var(--red);color:var(--cream)}.nav2 button:disabled{opacity:.35;cursor:default}
+.track{--air:92px;position:relative}.track #runner{position:absolute;left:0;top:0;width:100%;height:calc(var(--air) + 26px);pointer-events:none}
+.wall .post.on{border-color:var(--red)}.wall .post.on .feat span{color:var(--cream)}
+@keyframes dip{35%{transform:translateY(4px)}}.wall .post.dip{animation:dip .28s ease-out}
+.wall{--side:max(var(--gutter),calc(50% - 620px));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--air) var(--side) 14px;scroll-padding-inline:var(--side);overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--outline) transparent}
+.wall .post{flex:0 0 min(400px,86%);height:600px;scroll-snap-align:start;display:flex;flex-direction:column}
+.clip{flex:1;overflow:hidden;position:relative}
+.clip.cut::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--surface));pointer-events:none}
+.post{border:1px solid var(--line);background:var(--surface);border-radius:2px;transition:border-color .15s}
+.post:hover{border-color:var(--outline)}
+.art{display:block;width:100%;aspect-ratio:16/9;background:var(--bg)}
+.fb{padding:0 0 16px}.fb>p,.fb>h3,.fb>a.go{margin-inline:16px}
+.fb h3{font:700 16px/1.35 var(--mono);color:var(--head);margin-top:16px;margin-bottom:0}
+.fb .sum{margin-top:10px}.fb a.go{display:inline-block;margin-top:12px;font-size:13px;color:var(--cream);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;padding-block:4px}
+.x{height:0;overflow:hidden}.live .x{height:auto}.live .fb{display:none}
+.x iframe{max-width:100%}.x .twitter-tweet{margin:0!important}
+.post>.feat{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line2);padding:13px 16px;font-size:13px;min-height:48px}
+.feat b{font-weight:500;color:var(--cream);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.feat span{color:var(--text2);white-space:nowrap}
+.feat:hover span{color:var(--bright)}
+@media(max-width:720px){.track{--air:76px}.wall{gap:12px}.wall .post{height:560px}.nav2{display:none}}
+.wall.plain .post{height:auto}
+
+.cta{width:100%;margin-top:12px;display:flex;justify-content:space-between;border:1px solid var(--line2);border-radius:2px;padding:10px 12px;font-size:13px;color:var(--text2);transition:color .15s,border-color .15s}
+.cta:hover,.card:hover .cta{border-color:var(--outline);color:var(--cream)}
+
+dialog{width:min(1120px,100vw - 32px);max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--outline);border-radius:2px;background:var(--bg);color:var(--text);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(5,5,5,.86)}
+.dtop{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 8px 0 24px;min-height:54px;font-size:13px;color:var(--text2)}
+.dtop button{background:none;border:0;padding:10px 16px;min-height:44px;color:var(--text)}.dtop button:hover{color:var(--bright)}
+.dbody{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:28px;padding:24px;align-items:start}
+.shot{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--rule);background:var(--bg)}
+.dbody h2{font:400 clamp(30px,3.4vw,44px)/1.08 var(--display);text-transform:uppercase;color:var(--cream);letter-spacing:.005em;overflow-wrap:anywhere}
+.as{display:flex;gap:8px;margin:18px 0 12px;flex-wrap:wrap}
+.draft{background:var(--surface);border:1px solid var(--line2);padding:12px 14px;font-size:13px;line-height:1.55;color:var(--text2);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-family:var(--mono)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.main{background:var(--red);border:1px solid var(--red);color:#fff;border-radius:2px;padding:11px 20px;font-size:14px;font-weight:500;min-height:46px;display:inline-flex;align-items:center;transition:background-color .15s}
+.main:hover{background:#c51a33;color:#fff}
+.toast{font-size:13px;color:var(--cream);margin:12px 0 0;min-height:1.6em}
+.dinfo .links{margin-top:12px;font-size:13px}
+.starb{display:inline-flex;align-items:center;gap:8px;margin-top:10px}
+.dpost{border:1px solid var(--line);background:var(--surface)}
+@media(max-width:820px){.dbody{grid-template-columns:1fr;padding:16px}.dtop{padding-left:16px}}
+</style>
+<section id="posts"><div class="wrap phead"><div><h2>straight from the timeline</h2>
+<p class="lede">The posts that got these builds in here. Built one of them? Open its feature page and share your card.</p></div>
+<div class="nav2"><button id="pprev" aria-label="Previous posts" aria-controls="wall">←</button><button id="pnext" aria-label="Next posts" aria-controls="wall">→</button></div></div>
+<div class="track"><div class="wall" id="wall" tabindex="0" role="region" aria-label="Posts from builders, scrolls sideways"></div><canvas id="runner" aria-hidden="true"></canvas></div></section>
+
+<style>
+#benchmarks{border-top:1px solid var(--rule)}
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 32px;margin-bottom:28px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:18px;display:flex;flex-direction:column;transition:border-color .15s,background-color .15s}
+.tile:hover{border-color:var(--outline);background:var(--surface2)}
+.tile .f{font:400 34px/1.05 var(--display);color:var(--cream);letter-spacing:.01em}
+.tile .f small{display:block;font:500 13px/1.4 var(--mono);color:var(--text2);letter-spacing:0;margin-top:5px;min-height:1.4em}
+.bars{margin:16px 0 14px;display:grid;gap:9px;font-size:12.5px;line-height:1.35;color:var(--text2)}
+.bars i{display:block;height:8px;margin-top:4px;background:#3c3c44;width:var(--w);min-width:2px;transform-origin:left}
+.bars .a{color:var(--cream)}.bars .a i{background:var(--red)}
+.tiles.wait .bars i{transform:scaleX(0)}
+.tiles.run .bars i{transition:transform calc(1.5s*var(--k)) linear}
+.tile h3{font:500 15px/1.35 var(--mono);color:var(--head);margin:auto 0 0}
+.tile p{margin:3px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.tile .why{color:var(--text2);margin-top:8px}
+.tile .ft{display:flex;justify-content:space-between;gap:8px;margin-top:14px;font-size:12.5px;align-items:center}
+.tag{border:1px solid currentColor;border-radius:2px;padding:1px 7px;font-size:12px;line-height:1.5;white-space:nowrap}
+.more{margin-top:24px}
+@media(max-width:1100px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}}
+</style>
+<section id="benchmarks"><div class="wrap">
+<div class="bhead"><div><h2>standout benchmarks</h2><p class="lede">Each pair of bars is drawn to the builder's stated factor. The red one is Blood; shorter is better.</p></div>
+<div class="chips" id="bchips" role="group" aria-label="Filter benchmarks by metric"></div></div>
+<div class="tiles wait" id="tiles"></div>
+<button class="ghost more" id="bmore"></button>
+</div></section>
+
+<style>
+#builds{border-top:1px solid var(--rule);padding-bottom:clamp(48px,5vw,80px)}
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--rule);margin-top:28px}
+.ctl .wrap{padding-block:12px;display:grid;gap:10px}
+.r1,.r2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.find{flex:1 1 260px;display:flex;align-items:center;background:var(--surface);border:1px solid var(--line2);border-radius:2px;padding-left:13px}
+.find::before{content:">";color:var(--red);font-weight:700}
+.find:focus-within{border-color:var(--red);box-shadow:0 0 0 2px rgba(220,31,58,.25)}
+.find input{flex:1;background:none;border:0;outline:0;height:42px;padding:0 10px;font-size:16px}
+.find input::placeholder{color:#7a7a7a}
+.find kbd{font:12px var(--mono);color:var(--muted);border:1px solid var(--rule);border-radius:2px;padding:1px 7px;margin-right:10px}
+.pick{position:relative}
+.pick select{appearance:none;background:var(--surface);border:1px solid var(--line2);border-radius:2px;height:44px;padding:0 32px 0 12px;font-size:13px;max-width:100%;width:100%}
+.pick select:hover{border-color:var(--outline)}
+.pick::after{content:"▼";font-size:9px;color:var(--red);position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+.view{display:flex;border:1px solid var(--line2);border-radius:2px}
+.view button{background:none;border:0;height:42px;padding:0 14px;font-size:13px;color:var(--text2)}
+.view button[aria-pressed=true]{background:var(--deep);color:var(--cream)}
+.count{margin-left:auto;font-size:13px;color:var(--muted)}
+.reset{background:none;border:0;color:var(--bright);font-size:13px;min-height:36px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:20px 20px 14px;display:flex;flex-direction:column;transition:border-color .15s,background-color .15s;scroll-margin-top:170px}
+.card:hover{border-color:var(--outline);background:var(--surface2)}
+.card:hover h3{color:var(--cream)}
+.badges{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);justify-content:space-between}
+.badges .t{color:var(--kick)}
+.card h3 a{color:inherit}.card h3{font:700 17px/1.35 var(--mono);color:var(--head);margin:12px 0 0;transition:color .15s;overflow-wrap:anywhere}
+.by{font-size:13px;color:var(--muted);margin:3px 0 0;line-height:1.5}.by a{color:var(--text2)}.by a:hover{color:var(--bright)}
+.met{font-weight:700;color:var(--cream);margin:16px 0 0;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.met.big{font-size:24px;line-height:1.25}
+.from{font-size:13px;color:var(--text2);margin:6px 0 0}
+.sum{font-size:13.5px;line-height:1.6;color:var(--text2);margin:12px 0 0}
+.cav{font-size:13px;line-height:1.5;color:var(--rose);margin:10px 0 0}
+.card footer{margin-top:auto;padding-top:18px}
+.card footer>div{border-top:1px solid var(--line2);padding-top:6px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:12.5px;color:var(--muted);align-items:center}
+.card footer b{font-weight:500;color:var(--text)}
+.tl{display:grid}.tl a{white-space:nowrap}
+.links{display:flex;gap:14px}.links a{padding-block:8px;white-space:nowrap}
+.none{border:1px dashed var(--rule);padding:48px 20px;text-align:center;color:var(--text2);margin-top:24px}
+.tw{overflow-x:auto;margin-top:24px}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}
+th{font-weight:500;text-align:left;color:var(--muted);border-bottom:1px solid var(--rule);white-space:nowrap;padding:0}
+th button{background:none;border:0;padding:10px 12px;width:100%;text-align:inherit;font-weight:500;color:inherit}
+th button:hover{color:var(--cream)}th>span{padding:10px 12px;display:block}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text2)}
+tbody tr:hover td{background:var(--surface2)}
+th.r,td.r{text-align:right}td.r{color:var(--text)}
+td .open{background:none;border:0;padding:0;text-align:left;color:var(--head);font-weight:500}
+td .open:hover{color:var(--bright)}td .open::before{content:"+ ";color:var(--red)}td .open[aria-expanded=true]::before{content:"− "}
+td.m{color:var(--cream);min-width:210px}td .sum,td .cav{max-width:75ch;margin-top:0}td .cav{margin-top:8px}
+@media(max-width:1024px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.cards{grid-template-columns:1fr}.view,.find kbd{display:none}.r2 .pick{flex:1 1 40%}.ctl{position:static}.card{scroll-margin-top:16px}.count{margin-left:0;flex:1}}
+</style>
+<section id="builds"><div class="wrap"><h2>all builds</h2>
+<p class="lede" id="buildlede"></p></div>
+<div class="ctl"><div class="wrap">
+<div class="r1"><label class="find"><span class="sr">Search builds</span><input id="q" type="search" placeholder="search projects, builders, metrics, languages" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+<div class="view" role="group" aria-label="View"><button id="vc" aria-pressed="true">▦ cards</button><button id="vt" aria-pressed="false">≡ table</button></div></div>
+<div class="r2"><div class="chips" id="types" role="group" aria-label="Build type"></div>
+<div class="pick"><select id="cat" aria-label="Category"></select></div>
+<div class="pick"><select id="src" aria-label="Source language"></select></div>
+<div class="pick"><select id="sort" aria-label="Sort by"><option value="views">most views</option><option value="likes">most likes</option><option value="followers">most followers</option><option value="rank">rank</option><option value="name">A–Z</option></select></div>
+<span class="count n" id="count" role="status"></span><button class="reset" id="reset" hidden>reset</button></div>
+</div></div>
+<div class="wrap" id="list"></div></section>
+
+<style>
+#mix{border-top:1px solid var(--rule)}
+.mix{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,6vw,90px);margin-top:32px}
+.mix h3{font:500 15px/1.4 var(--mono);color:var(--head);margin:0 0 10px}
+.mix h3.row{height:40px;margin:0;display:flex;align-items:flex-end;padding-bottom:6px}
+.bar{display:grid;grid-template-columns:minmax(0,12.5em) 1fr 2.5em;gap:14px;align-items:center;width:100%;background:none;border:0;padding:0;height:40px;line-height:1.3;font-size:13px;text-align:left;color:var(--text2)}
+.bar:hover{color:var(--cream)}.bar i{height:12px;background:var(--red);width:var(--w);display:block}.bar:hover i{background:var(--bright)}
+.bar b{text-align:right;color:var(--cream);font-weight:500}
+@media(max-width:820px){.mix{grid-template-columns:1fr}}
+@media(max-width:420px){.bar{grid-template-columns:9.5em 1fr 2em}}
+</style>
+<section id="mix"><div class="wrap"><h2>what gets built</h2><p class="lede">Pick a bar to see those builds.</p>
+<div class="mix n"><div><h3>by category</h3><div id="mcat"></div><h3 class="row">by build type</h3><div id="mtype"></div></div><div><h3>by language replaced</h3><div id="msrc"></div></div></div></div></section>
+
+<style>
+#builders{border-top:1px solid var(--rule)}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,44px);margin-top:28px}
+.who{border-top:1px solid var(--line2);padding:16px 0 18px;display:grid;grid-template-columns:1fr auto;gap:0 16px;font-size:13px;line-height:1.55;color:var(--muted)}
+.who h3{font:500 15px/1.4 var(--mono);color:var(--head);margin:0;overflow-wrap:anywhere}
+.who .fo{font:400 25px/1 var(--display);color:var(--cream);text-align:right}
+.who .fo small{display:block;font:12.5px/1.4 var(--mono);color:var(--muted);margin-top:4px}
+.who button{background:none;border:0;padding:6px 0 2px;color:var(--text);text-align:left;text-decoration:underline;text-decoration-color:var(--outline);text-underline-offset:4px}
+.who button:hover{color:var(--bright)}.who p{margin:0}.who .full{grid-column:1/-1}
+@media(max-width:1024px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.people{grid-template-columns:1fr}}
+.foot{border-top:1px solid var(--rule);padding-block:32px 48px;font-size:13px;color:var(--muted)}
+.foot .wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:28px 60px}
+.foot p{margin:0 0 10px;max-width:66ch}.foot .l{display:flex;flex-direction:column;align-items:flex-start}.foot .l a{padding-block:5px}
+.sync{background:none;border:0;padding:6px 0;color:var(--text2);text-align:left}.sync::before{content:"";display:inline-block;width:8px;height:8px;background:#5c5c5c;margin-right:9px}
+.sync.live::before{background:var(--red)}.sync:hover{color:var(--cream)}
+@media(max-width:720px){.foot .wrap{grid-template-columns:1fr}}
+</style>
+<section id="builders"><div class="wrap"><h2>builders</h2><p class="lede">Sorted by X followers. Pick a project to see it in the directory.</p>
+<div class="people n" id="people"></div><button class="ghost more" id="pmore"></button></div></section>
+</main>
+<dialog id="dlg" aria-labelledby="dname"><div class="dtop"><span>featured build</span><button id="dclose">close ✕</button></div>
+<div class="dbody"><div><img class="shot" id="dshot" alt=""><div class="as" role="group" aria-label="Who is posting"><button class="chip" data-as="me">I built this</button><button class="chip" data-as="fan">I'm sharing it</button></div>
+<p class="draft" id="draft"></p>
+<div class="acts"><a class="main" id="dx" target="_blank" rel="noopener noreferrer">post on X</a><button class="main" id="dshare" hidden>share card</button><button class="ghost" id="dcopy">copy image</button><button class="ghost" id="dsave" hidden>save image</button><button class="ghost" id="dlink" hidden>copy link</button></div>
+<p class="toast" id="toast" role="status"></p></div>
+<div class="dinfo"><h2 id="dname"></h2><div id="dmeta"></div><div style="height:20px"></div><div class="dpost post" id="dpost"></div></div></div></dialog>
+<footer class="foot"><div class="wrap"><div>
+<p id="disc">Independent community-curated directory — not an official Blood or Anomaly website. All metrics are self-reported by builders on X.</p>
+<p>Curated by <a href="https://x.com/prasad_pilla" target="_blank" rel="noopener noreferrer">Prasad Pilla (@prasad_pilla) ↗</a> and the team behind <a href="https://github.com/tryalan-ai/bpip" target="_blank" rel="noopener noreferrer">bpip ↗</a></p>
+<button class="sync" id="sync" title="Check the sheet again">saved copy</button></div>
+<div class="l"><a href="https://blood-lang.org/" target="_blank" rel="noopener noreferrer">blood-lang.org ↗</a><a href="https://x.com/blood_lang" target="_blank" rel="noopener noreferrer">@blood_lang on X ↗</a><a href="#top">back to top</a></div>
+</div></footer>
+
+<!-- Saved copy of the sheet. Shown at once, then replaced by the live sheet when it can be reached. -->
+<script type="application/json" id="snapshot">{"builds":[
+["Rank", "Project Name", "Builder Name", "X Handle", "Builder Followers", "Build Type", "Category", "Source Language", "Headline Metric", "Summary / Description", "X Views", "X Likes", "X Post URL", "GitHub / Demo URL", "X Profile URL", "Caveats / Notes"],
+[1, "land (Rust codebase port)", "Rohan Sharma", "@rs545837", 1498, "Rewrite", "Compilers & Infra", "Rust", "~67,000 lines of Rust ported", "Most of land, about 67,000 lines of Rust, ported to Blood. The team then found Rust settings they had missed and went back to Rust.", 76935, 576, "https://x.com/rs545837/status/2135626832636743782", "", "https://x.com/rs545837", "Team later found Rust settings they had missed and went back to Rust. Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[2, "Python parser", "Charlie Marsh", "@charliermarsh", 57685, "Rewrite", "Compilers & Infra", "Python", "~1.5× faster in Blood; a later Rust rewrite reached 2×", "Astral rewrote its Python parser in Blood and got about 1.5× faster, then rewrote that version in Rust and reached 2×.", 68076, 1669, "https://x.com/charliermarsh/status/2135731709739978932", "", "https://x.com/charliermarsh", "Astral's later Rust rewrite reached 2×. Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[3, "Last Drop", "rohit", "@rohit3a", 2384, "From Scratch", "Games & 3D", "From Scratch", "52 KB game", "A 3D arena mini-game with 3 bosses and a full soundtrack, where the arena floods with blood in real time.", 60638, 211, "https://x.com/rohit3a/status/2135514191792574940", "", "https://x.com/rohit3a", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[4, "BloodDB", "kernveil", "@kernveil", 22, "From Scratch", "Compilers & Infra", "From Scratch", "Single-file database with Git-style branch, diff, merge and restore", "A single-file database with Git-style versioning for AI agent memory, written from scratch in Blood. One .bdb file, zero servers.", 40168, 267, "https://x.com/kernveil/status/2135651888108310578", "https://github.com/0xkernveil/BloodDB", "https://x.com/kernveil", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[5, "Batatui", "Orhun Parmaksız 🐀", "@orhundev", 10362, "Rewrite", "CLI & DevTools", "Rust (Ratatui)", "Dev build 3.03 s vs 9.79 s; release 4.79 s vs 12.11 s", "The Ratatui terminal UI library, ported to Blood by its maintainer to find speedups to bring back to Rust. Blood builds faster; Rust generally renders faster.", 24801, 393, "https://x.com/orhundev/status/2135745298819383689", "https://github.com/orhun/batatui", "https://x.com/orhundev", "Blood builds faster; Rust generally renders faster. Ported by Ratatui maintainer to bring speedups back to Rust. Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[6, "bpip", "Prasad Pilla", "@prasad_pilla", 1214, "Rewrite", "CLI & DevTools", "Python (pip)", "Cached requests install: 800 ms → 10 ms", "A rewrite of pip in Blood. Installing the cached requests package drops from 800 ms to 10 ms.", 24122, 83, "https://x.com/prasad_pilla/status/2135737606780686593", "https://github.com/tryalan-ai/bpip", "https://x.com/prasad_pilla", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[7, "mu", "Mame", "@MameliFilippo", 717, "Rewrite", "AI & Agents", "Rust", "Binary 3.79 → 2.59 MiB (-32%); cold start 3.77 → 3.05 ms (-19%)", "A Rust LLM CLI ported to Blood in about 10 minutes. It beat the Rust release build on every benchmark the author ran.", 14146, 85, "https://x.com/MameliFilippo/status/2135517000004784316", "", "https://x.com/MameliFilippo", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[8, "Rivet actors for Blood", "Nathan Flurry 🔩", "@NathanFlurry", 10361, "From Scratch", "Compilers & Infra", "From Scratch", "Actors with durability, orchestration and realtime", "An experimental actor framework for Blood from Rivet, so a Blood server can scale across machines. Blood's services make actors easy to test with mocks.", 13343, 310, "https://x.com/NathanFlurry/status/2135704633276330088", "", "https://x.com/NathanFlurry", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[9, "Bloom (Doom in Blood)", "vogel", "@ryanvogel", 29982, "Rewrite", "Games & 3D", "C (Doom)", "Doom rewritten in Blood, playable in the browser", "Doom rewritten in Blood. Another builder later described it as 34 KB.", 8377, 163, "https://x.com/ryanvogel/status/2135532155027763220", "https://bloom.vogel.dev", "https://x.com/ryanvogel", "34 KB size was described by another builder. Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[10, "Smoo", "Yunn", "@Yunn260414", 3852, "Rewrite", "Apps & Desktop", "Electron", "App size: 400 MB+ → 3 MB", "A local-first text editor, rewritten from Electron to Blood. The packaged app shrinks from about 400 MB to 3 MB.", 7475, 55, "https://x.com/Yunn260414/status/2135731841785372692", "", "https://x.com/Yunn260414", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[11, "raylib-blood", "Alex Spînu", "@alspinu", 232, "Rewrite", "Games & 3D", "C (Raylib)", "Examples: Intel 8080 emulator, step sequencer UI, multiplayer, Mandelbrot", "A port of the Raylib graphics library to Blood, shown through several example programs.", 6365, 39, "https://x.com/alspinu/status/2135684835117043942", "https://github.com/spinualexandru/raylib-blood", "https://x.com/alspinu", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[12, "Diorama", "Dara A.", "@daradoescode", 5004, "Rewrite", "Games & 3D", "Not stated", "3.6× faster", "Diorama rewritten in Blood, running on Marrow, a Minecraft mod loader written in Blood by @LukeParkerDev.", 6154, 182, "https://x.com/daradoescode/status/2135882976227643559", "", "https://x.com/daradoescode", "Source language not stated. Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[13, "Formula Blood", "Robert Courson", "@robertcourson", 1308, "From Scratch", "Games & 3D", "From Scratch", "350 KB game; 5 circuits, 20 cars", "A racing game with no engine and no 3D models. Every car, city and storm is drawn by code written in Blood.", 4678, 55, "https://x.com/robertcourson/status/2135824194164150637", "https://formula-blood.vercel.app", "https://x.com/robertcourson", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[14, "Marrow", "Luke Parker", "@LukeParkerDev", 11258, "From Scratch", "Games & 3D", "From Scratch", "Minecraft mod loader written in Blood", "A Minecraft mod loader written in Blood, with performance and shader mods. Dara A. reports Diorama runs 3.6× faster on it.", 3784, 108, "https://x.com/LukeParkerDev/status/2135937686771016183", "https://marrowmc.com/shaders/", "https://x.com/LukeParkerDev", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[15, "macOS computer-use for agents", "Robert Courson", "@robertcourson", 1308, "From Scratch", "AI & Agents", "From Scratch", "~3,000 lines of Blood; 1.6 MB binary", "Computer use for macOS where the agent gets its own cursor and stays out of your windows. Objective-C only where macOS insists.", 3539, 112, "https://x.com/robertcourson/status/2135607754471391407", "https://github.com/robzilla1738/blood-computer-use", "https://x.com/robertcourson", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[16, "Red (macOS browser)", "Jordy • Building Droppy", "@Droppyformac", 1690, "From Scratch", "Apps & Desktop", "From Scratch", "2.97 MB download; ~30 MB idle memory; 0.0% idle CPU", "A macOS browser with no Chromium or Electron, built on native AppKit and WebKit, with the sidebar tucked into the top left of the menu bar. A fun project, not planned for full release.", 3018, 37, "https://x.com/Droppyformac/status/2135858161835733401", "", "https://x.com/Droppyformac", "Fun project, not planned for full release. Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[17, "Crow flock simulation", "Eri Dervishi", "@eridots", 581, "From Scratch", "Games & 3D", "From Scratch", "2.4× faster than JS, close to Rust; Wasm 5 kB vs 10.5 kB gzipped", "The same flock simulation written in Blood, Rust and JS. Edit checks were about 4× faster than cargo check.", 1722, 31, "https://x.com/eridots/status/2135869581029736474", "", "https://x.com/eridots", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[18, "macOS launcher", "David Pedersen", "@DavidPdrsn", 2273, "Rewrite", "Apps & Desktop", "Rust + Rune", "Rewritten from Rust + Rune to Blood", "A macOS launcher rewritten in Blood.", 1462, 14, "https://x.com/DavidPdrsn/status/2135537059058401684", "https://github.com/davidpdrsn/blood-launcher", "https://x.com/DavidPdrsn", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[19, "Sewing pattern maker", "Joe Hsu", "@jhsu", 813, "Rewrite", "Apps & Desktop", "Not stated", "Rewritten in Blood; fabric simulation still being fixed", "A sewing pattern maker rewritten in Blood.", 1337, 9, "https://x.com/jhsu/status/2135574266858885122", "", "https://x.com/jhsu", "Fabric simulation still being fixed. Source language not stated. Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[20, "Stillroom backend", "Gonçalo", "@goncalossilva", 2603, "Rewrite", "Compilers & Infra", "Rust", "11× smaller binary; 3.5× lower startup memory", "The backend of the Stillroom pet project, ported from Rust. Latency and CPU are roughly on par, while memory after the benchmark is 15% higher.", 1183, 11, "https://x.com/goncalossilva/status/2135563526303314122", "", "https://x.com/goncalossilva", "Latency & CPU roughly on par with Rust; post-benchmark memory is 15% higher. Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[21, "blood-anything", "Vincent Koc", "@vincent_koc", 25869, "From Scratch", "AI & Agents", "From Scratch", "Open-source porting skill for Python, JS, TS, Ruby, Go and Rust", "An agent skill that ports functions from other languages to Blood, then runs the port against the original on the same inputs.", 1104, 18, "https://x.com/vincent_koc/status/2135678873220375004", "https://github.com/vincentkoc/blood-anything", "https://x.com/vincent_koc", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[22, "uq", "kaumnen", "@kaumnen", 85, "From Scratch", "CLI & DevTools", "From Scratch", "2 MB binary, no external dependencies", "A CLI tool for querying YAML, JSON, XML, TOML and more, written in pure Blood.", 674, 16, "https://x.com/kaumnen/status/2135921774814441825", "", "https://x.com/kaumnen", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[23, "Theos Study Bible", "Izak Filmalter", "@IzakFilmalter", 638, "Rewrite", "Apps & Desktop", "Swift", "Open time 0.53 s → 0.22 s; now runs on Windows, Android, Linux and Apple", "A native Swift Bible app rewritten in Blood. The team later built a fast typesetter in Blood to scroll the whole Bible at 120 fps.", 492, 12, "https://x.com/IzakFilmalter/status/2135838367346487397", "https://github.com/andcross-studio/blood-note", "https://x.com/IzakFilmalter", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[24, "TypeScript compiler (v7.1.2)", "Nitesh ₿⚡️", "@nitesh_btc", 3011, "Rewrite", "Compilers & Infra", "Go (official tsc)", "Faster than the official Go tsc; passes macOS, Windows and Linux test suites", "The TypeScript compiler v7.1.2 rewritten in Blood with Opus 5.6. The language server port is still in progress.", 446, 12, "https://x.com/nitesh_btc/status/2135780016721985839", "", "https://x.com/nitesh_btc", "Language server port still in progress. Rewritten with Opus 5.6. Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[25, "blood-react-compiler (brc)", "Saad", "@_saadel", 359, "Rewrite", "Compilers & Infra", "JS / Rust (React Compiler)", "Pure Blood React Compiler with a live playground", "A pure Blood version of the React Compiler, with a repo and a live playground.", 393, 3, "https://x.com/_saadel/status/2135845136412127332", "https://github.com/saadel/blood-react-compiler", "https://x.com/_saadel", "Live Demo: https://saadel.dev/brc Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[26, "Chess engine", "ilyas", "@farilyaz", 634, "Rewrite", "Games & 3D", "Rust", "Blood engine played against the author's Rust engine", "A chess engine rewritten in Blood and set to fight the author's old Rust version.", 376, 13, "https://x.com/farilyaz/status/2135832865787326742", "", "https://x.com/farilyaz", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[27, "LandNav Field Kit", "Raymond Thurman", "@ray_thurman", 4166, "From Scratch", "CLI & DevTools", "From Scratch", "Geospatial kernel with a CLI and offline WASM demo", "A geospatial kernel for land navigation maps in pure Blood: MGRS/UTM, magnetic declination, terrain, viewshed and contours.", 242, 6, "https://x.com/ray_thurman/status/2135711903133388824", "https://github.com/raythurman2386/blood-landnav", "https://x.com/ray_thurman", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[28, "Sanguine", "Stephen Brandon", "@brandon_stephen", 101, "From Scratch", "AI & Agents", "From Scratch", "Agent loop and tool calls test deterministically offline", "A terminal coding agent harness using Blood's TUI, pty, diff and markdown packages and typed effects.", 208, 0, "https://x.com/brandon_stephen/status/2135637992010285420", "https://github.com/slb350/sanguine", "https://x.com/brandon_stephen", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[29, "bloodcharts", "Daniel Sivan", "@dsebban", 558, "Rewrite", "Apps & Desktop", "Not stated", "17× faster", "TradingView-style financial charts rewritten in Blood.", 160, 2, "https://x.com/dsebban/status/2135791268634763267", "https://github.com/dsebban/bloodcharts", "https://x.com/dsebban", "Source language not stated. Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[30, "AGENTS.md review MCP server", "Andrea", "@acolombiadev", 10568, "From Scratch", "AI & Agents", "From Scratch", "Runs locally; passes the official MCP conformance suite", "A local MCP server that reviews your AGENTS.md and flags what your agent can't act on. Blood's explicit file access shows the scorer never touches disk.", 159, 3, "https://x.com/acolombiadev/status/2135786052266639831", "", "https://x.com/acolombiadev", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[31, "Internal database client", "J", "@juanzuluaga", 342, "Rewrite", "CLI & DevTools", "Rust", "78 MB → 8 MB binary; ~25% faster; release build 5 min → 11 s", "An internal database client rewritten from Rust to Blood.", 156, 3, "https://x.com/juanzuluaga/status/2135749176822542598", "", "https://x.com/juanzuluaga", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[32, "16-bit CPU and assembler", "Nero One", "@0xNeroOne", 5324, "From Scratch", "Compilers & Infra", "From Scratch", "321 KB project; CPU and assembler Wasm 25.8 KB", "A 16-bit CPU with a two-part assembler written in Blood, compiled to Wasm and shown in a 3D visualization.", 142, 3, "https://x.com/0xNeroOne/status/2135958566020477226", "", "https://x.com/0xNeroOne", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[33, "Bob's 3D renderer", "Mohsen Afshin", "@mafshin89", 65, "Rewrite", "Games & 3D", "Rattle", "2.5× faster on one benchmark, 1.8× on the other", "Bob's renderer ported from Rattle to Blood with Opus 5.6. The straight port was no faster; optimizing it produced the speedup. Partial port.", 79, 4, "https://x.com/mafshin89/status/2135760827030618142", "https://github.com/mafshin/bob-blood/tree/blood-port/blood", "https://x.com/mafshin89", "Partial port (Opus 5.6). Straight port was no faster; optimizing it produced the speedup. Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[34, "Native Wayland game", "haiderking", "@haider700k", 0, "From Scratch", "Games & 3D", "From Scratch", "1.3 MB → 119 KB", "A native Wayland game with its own Vulkan engine and window, ray traced light and GPU blood physics. No SDL, Unity or browser.", 67, 1, "https://x.com/haider700k/status/2135555682481197322", "", "https://x.com/haider700k", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[35, "bloodflow", "wojtek sacewicz", "@wojteksacewicz", 41, "Rewrite", "CLI & DevTools", "Rust", "2× smaller than Rust; 2.3× faster clean builds; 195× faster than Python", "A Google Flow CLI ported from Rust to Blood, with 0.44 s rebuilds.", 58, 1, "https://x.com/wojteksacewicz/status/2135666557724618997", "", "https://x.com/wojteksacewicz", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[36, "Slaughterhouse", "oorestisime", "@oorestisime", 105, "From Scratch", "Compilers & Infra", "From Scratch", "First or tied in 11 of 12 local benchmarks vs C++, Go and Rust clients", "A native ClickHouse client with TCP, LZ4, TLS, struct rows and pooling. Marked experimental.", 33, 1, "https://x.com/oorestisime/status/2135658088506245329", "https://github.com/oorestisime/slaughterhouse", "https://x.com/oorestisime", "Marked experimental. Local benchmarks vs C++, Go, and Rust clients. Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[37, "magi-tokenizer", "Magimetal", "@MagiMetal", 203, "Rewrite", "AI & Agents", "Rust", "15.34× vs tiktoken-rs; 42/42 wins vs the Rust implementation", "A tokenizer ported from Rust to Blood.", 23, 0, "https://x.com/MagiMetal/status/2135886672386805895", "https://github.com/magimetal/magi-tokenizer", "https://x.com/MagiMetal", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[38, "mbl-csvkit", "Givi Gelashvili", "@aquarazorda", 89, "Rewrite", "CLI & DevTools", "Python (csvkit)", "1.66 MiB single binary vs 52 MiB venv; 18× less RAM; 114/114 parity tests", "All 10 csvkit tools rewritten in blood-ml, which compiles to Blood.", 17, 0, "https://x.com/aquarazorda/status/2135805601183600981", "https://github.com/arazorda/mbl-csvkit", "https://x.com/aquarazorda", "Written in blood-ml, which compiles to Blood. Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[39, "Diffglass", "Murali Nunna", "@GotATag", 31, "From Scratch", "CLI & DevTools", "From Scratch", "Opens a 404 MB patch in 239 ms; 6 MB install", "A code diff viewer that scrolls at a locked 60 fps. Native on Mac and WebAssembly in the browser.", 16, 0, "https://x.com/GotATag/status/2135815722786013447", "", "https://x.com/GotATag", "Metrics self-reported by builder on X (as of Dec 24, 2026)."],
+[40, "VICE-86", "Farhan H", "@FarhanSoftware", 795, "From Scratch", "Apps & Desktop", "From Scratch", "13.9 KB gzipped Wasm; 0 GC pauses", "A Miami synthwave synth in the browser with an 8-voice synth, filter, chorus, tape echo, reverb and LinnDrum, compiled with Blood.", 11, 0, "https://x.com/FarhanSoftware/status/2135966639791230986", "https://github.com/FarhanH141/vice-86", "https://x.com/FarhanSoftware", "Live Demo: https://vice-86-mocha.vercel.app Metrics self-reported by builder on X (as of Dec 24, 2026)."]
+],"bench":[
+["Project", "Builder (@handle)", "Source → Blood", "Metric Type", "Before", "After", "Improvement Factor", "Notes", "X Post URL"],
+["Smoo", "Yunn (@Yunn260414)", "Electron → Blood", "Binary Size", "400 MB+", "3 MB", "~133× smaller", "Packaged local-first text editor app size (canvas standout)", "https://x.com/Yunn260414/status/2135731841785372692"],
+["bpip", "Prasad Pilla (@prasad_pilla)", "Python (pip) → Blood", "Speed", "800 ms", "10 ms", "80× faster", "Cached requests package install time (canvas standout)", "https://x.com/prasad_pilla/status/2135737606780686593"],
+["bloodflow", "wojtek sacewicz (@wojteksacewicz)", "Python / Rust → Blood", "Speed", "Python baseline", "195× faster", "195× faster vs Python", "Google Flow CLI; also 2× smaller than Rust & 2.3× faster clean builds (0.44 s rebuilds)", "https://x.com/wojteksacewicz/status/2135666557724618997"],
+["mbl-csvkit", "Givi Gelashvili (@aquarazorda)", "Python (csvkit) → Blood", "Binary Size", "52 MiB venv", "1.66 MiB binary", "31.3× smaller", "Single binary vs Python venv; 114/114 parity tests (via blood-ml)", "https://x.com/aquarazorda/status/2135805601183600981"],
+["mbl-csvkit", "Givi Gelashvili (@aquarazorda)", "Python (csvkit) → Blood", "Startup RAM", "Python csvkit baseline", "18× less RAM", "18× lower RAM", "All 10 csvkit tools rewritten in blood-ml, compiling to Blood", "https://x.com/aquarazorda/status/2135805601183600981"],
+["Internal database client", "J (@juanzuluaga)", "Rust → Blood", "Build Time", "5 min (300 s)", "11 s", "27.3× faster", "Release build time", "https://x.com/juanzuluaga/status/2135749176822542598"],
+["Internal database client", "J (@juanzuluaga)", "Rust → Blood", "Binary Size", "78 MB", "8 MB", "9.75× smaller", "Compiled binary size; also ~25% faster runtime (canvas standout)", "https://x.com/juanzuluaga/status/2135749176822542598"],
+["bloodcharts", "Daniel Sivan (@dsebban)", "Not stated → Blood", "Speed", "Prior implementation", "17× faster", "17× faster", "TradingView-style financial charts rewritten in Blood", "https://x.com/dsebban/status/2135791268634763267"],
+["magi-tokenizer", "Magimetal (@MagiMetal)", "Rust (tiktoken-rs) → Blood", "Speed", "tiktoken-rs baseline", "15.34× faster", "15.34× faster", "42/42 benchmark wins vs the Rust implementation", "https://x.com/MagiMetal/status/2135886672386805895"],
+["Stillroom backend", "Gonçalo (@goncalossilva)", "Rust → Blood", "Binary Size", "Rust binary", "11× smaller", "11× smaller", "Latency & CPU roughly on par; post-benchmark RAM +15% (canvas standout)", "https://x.com/goncalossilva/status/2135563526303314122"],
+["Stillroom backend", "Gonçalo (@goncalossilva)", "Rust → Blood", "Startup RAM", "Rust startup RAM", "3.5× lower", "3.5× lower", "Startup memory reduction (post-benchmark memory is 15% higher)", "https://x.com/goncalossilva/status/2135563526303314122"],
+["Native Wayland game", "haiderking (@haider700k)", "From Scratch (Blood)", "Binary Size", "1.3 MB", "119 KB", "10.9× smaller", "Native Wayland + Vulkan engine, ray traced light, GPU physics (canvas standout)", "https://x.com/haider700k/status/2135555682481197322"],
+["Diorama", "Dara A. (@daradoescode)", "Not stated → Blood", "Speed", "Prior implementation", "3.6× faster", "3.6× faster", "Running on Marrow, Minecraft mod loader in Blood (canvas standout)", "https://x.com/daradoescode/status/2135882976227643559"],
+["Batatui", "Orhun Parmaksız 🐀 (@orhundev)", "Rust (Ratatui) → Blood", "Build Time", "9.79 s dev / 12.11 s release", "3.03 s dev / 4.79 s release", "3.2× dev / 2.5× release", "Blood builds faster; Rust generally renders faster", "https://x.com/orhundev/status/2135745298819383689"],
+["Bob's 3D renderer", "Mohsen Afshin (@mafshin89)", "Rattle → Blood", "Speed", "Rattle baseline", "2.5× / 1.8× faster", "2.5× / 1.8× faster", "Partial port (Opus 5.6); speedup came after optimizing straight port", "https://x.com/mafshin89/status/2135760827030618142"],
+["Theos Study Bible", "Izak Filmalter (@IzakFilmalter)", "Swift → Blood", "Speed", "0.53 s", "0.22 s", "2.4× faster", "App open time; now cross-platform (Win/Android/Linux/Apple), 120 fps typesetter", "https://x.com/IzakFilmalter/status/2135838367346487397"],
+["Crow flock simulation", "Eri Dervishi (@eridots)", "JS / Rust vs Blood", "Speed", "JS baseline", "2.4× faster than JS", "2.4× faster vs JS", "Close to Rust; Wasm 5 kB vs 10.5 kB gzipped; edit checks ~4× faster than cargo check", "https://x.com/eridots/status/2135869581029736474"],
+["mu", "Mame (@MameliFilippo)", "Rust → Blood", "Binary Size", "3.79 MiB", "2.59 MiB", "1.46× smaller (-32%)", "Ported in ~10 min; cold start 3.77 ms → 3.05 ms (-19%)", "https://x.com/MameliFilippo/status/2135517000004784316"],
+["Python parser", "Charlie Marsh (@charliermarsh)", "Python → Blood", "Speed", "Python baseline", "~1.5× faster", "~1.5× faster", "Caveat: Astral's later Rust rewrite reached 2×", "https://x.com/charliermarsh/status/2135731709739978932"],
+["Last Drop", "rohit (@rohit3a)", "From Scratch (Blood)", "Binary Size", "— (total size)", "52 KB total game", "—", "3D arena mini-game with 3 bosses & full soundtrack (canvas standout)", "https://x.com/rohit3a/status/2135514191792574940"],
+["Formula Blood", "Robert Courson (@robertcourson)", "From Scratch (Blood)", "Binary Size", "— (total size)", "350 KB total game", "—", "Racing game with 5 circuits, 20 cars, no engine/3D models (canvas standout)", "https://x.com/robertcourson/status/2135824194164150637"]
+]}</script>
+<script>
+{
+const SHEET='1MrBa6MlUSsBdeMNweAze9XMQ8JXirI7nEfKMMQx86dk', TABS=['Builds Directory','Standout Benchmarks'];
+const REFRESH_MS=5*60*1000;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https:\/\//i.test(u||'')?u:'';
+const num=v=>typeof v==='number'?v:Number(String(v??'').replace(/[^\d.]/g,''))||0;
+const fmt=n=>n.toLocaleString('en-US');
+const arrow=s=>esc(s).replace(/→/g,'<span class="arr">→</span>');
+const link=(u,t)=>url(u)?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`:'';
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const plural=(n,w)=>`${fmt(n)} ${w}${n===1?'':'s'}`;
+
+/* ---------- sheet rows -> records. Columns are found by header name, so they can be reordered. */
+const table=rows=>{const h=(rows[0]||[]).map(x=>String(x??'').trim());return rows.slice(1).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??''])))};
+const lang=s=>{s=String(s).trim();return /^from scratch/i.test(s)?'From scratch':!s||/^not stated/i.test(s)?'Not stated':/^(js|ts|javascript|typescript|electron|node)\b/i.test(s)?'JS / TS / Electron':/^rust/i.test(s)?'Rust':/^python/i.test(s)?'Python':/^go\b/i.test(s)?'Go':/^c(\+\+)?(?=\s|$|\()/i.test(s)?'C / C++':s.replace(/\s*\(.*\)$/,'')||'Other'};
+const lib=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
+const hash=(x,y)=>{const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)};
+let asOf='';
+function parse(raw){
+  const builds=[],seen={};
+  for(const r of table(raw.builds)){
+    const name=String(r['Project Name']).trim(),handle=String(r['X Handle']).trim();
+    if(!name||!handle.startsWith('@'))continue; // skips blank and TOTAL rows
+    let note=String(r['Caveats / Notes']);
+    const d=note.match(/as of ([A-Z][a-z]{2,8} \d{1,2}, \d{4})/);
+    const demo=(note.match(/Live Demo:\s*(https:\/\/\S+)/i)||[])[1]||'';
+    note=note.replace(/Live Demo:\s*https:\/\/\S+/i,'').replace(/Metrics self-reported by builder on X( \(as of [^)]*\))?\.?/i,'').trim();
+    let slug='build-'+(name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x');
+    seen[slug]=(seen[slug]||0)+1;if(seen[slug]>1)slug+='-'+seen[slug];
+    const profile=url(r['X Profile URL'])||'https://x.com/'+encodeURIComponent(handle.slice(1));
+    const code=url(r['GitHub / Demo URL']);
+    builds.push({slug,rank:num(r.Rank)||builds.length+1,name,builder:String(r['Builder Name']),handle,followers:num(r['Builder Followers']),type:String(r['Build Type']).trim(),cat:String(r.Category).trim()||'Other',src:String(r['Source Language']).trim(),lang:lang(r['Source Language']),metric:String(r['Headline Metric']),sum:String(r['Summary / Description']),views:num(r['X Views']),likes:num(r['X Likes']),post:url(r['X Post URL']),code:code===profile?'':code,demo,profile,note,date:d?d[1]:''});
+  }
+  const bench=table(raw.bench).filter(r=>String(r.Project).trim()&&String(r['Metric Type']).trim()).map(r=>{
+    const fac=String(r['Improvement Factor']).trim(),m=fac.match(/([\d.,]+)\s*×/);
+    return{name:String(r.Project).trim(),who:String(r['Builder (@handle)']),src:String(r['Source → Blood']),kind:String(r['Metric Type']).trim(),before:String(r.Before),after:String(r.After),fac,x:m?num(m[1]):0,note:String(r.Notes).replace(/\s*\(canvas standout\)/i,''),post:url(r['X Post URL'])}});
+  return{builds,bench};
+}
+
+/* Curated by the makers of bpip, so it gets an early spot in the wall and the pool. Ranks, sorting and numbers are never adjusted. */
+const OURS='https://github.com/tryalan-ai/bpip';
+const early=(list,at)=>{const l=[...list],i=l.findIndex(b=>b.code===OURS);if(i>at)l.splice(at,0,l.splice(i,1)[0]);return l};
+
+/* ---------- state */
+let D={builds:[],bench:[]},rawKey='',benchKind='All',benchAll=false,peopleAll=false;
+const F0={q:'',type:'All',cat:'',src:'',sort:'views',dir:-1,view:'cards'};
+const F={...F0};
+const count=(list,k)=>Object.entries(list.reduce((o,b)=>(o[b[k]]=(o[b[k]]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+
+function drawStatic(){
+  const b=D.builds,sum=k=>b.reduce((n,x)=>n+x[k],0);
+  const people=new Set(b.map(x=>x.handle.toLowerCase())).size;
+  const types=count(b,'type').map(([t,n])=>`${n} ${esc(t.toLowerCase()==='rewrite'?(n===1?'rewrite':'rewrites'):t.toLowerCase())}`).join(', ');
+  $('kpis').innerHTML=[[b.length,`verified builds:<br>${types}`],[people,'builders<br>shipping in public'],[sum('views'),'combined<br>X views'],[sum('likes'),'combined<br>X likes']].map(([n,l])=>`<div><dt>${l}</dt><dd>${fmt(n)}</dd></div>`).join('');
+  asOf=b.map(x=>x.date).filter(Boolean).sort((p,q)=>new Date(q)-new Date(p))[0]||'';
+  const d=new Date(asOf);
+  $('kick').textContent='Community builds'+(isNaN(d)?'':' · '+d.toLocaleString('en-US',{month:'short',year:'numeric'}));
+  $('disc').textContent='Independent community-curated directory — not an official Blood or Anomaly website. All metrics are self-reported by builders on X'+(asOf?` (as of ${asOf}).`:'.');
+  $('buildlede').textContent=`${plural(b.length,'build')}. ${plural(people,'builder')}. one very fast language.`;
+  const fill=(id,all,list,cur)=>{$(id).innerHTML=`<option value="">${all}</option>`+list.map(([k,n])=>`<option value="${esc(k)}">${esc(k)} (${n})</option>`).join('');$(id).value=cur;if($(id).selectedIndex<0)$(id).value=''};
+  fill('cat','all categories',count(b,'cat'),F.cat);F.cat=$('cat').value;
+  fill('src','all languages',count(b,'lang'),F.src);F.src=$('src').value;
+  $('types').innerHTML=[['All',b.length],...count(b,'type')].map(([t,n])=>`<button class="chip" data-type="${esc(t)}">${esc(t.toLowerCase())}<i class="n">${n}</i></button>`).join('');
+  const chart=(id,list,key)=>{const m=Math.max(1,...list.map(x=>x[1]));$(id).innerHTML=list.map(([k,n])=>`<button class="bar" data-key="${key}" data-val="${esc(k)}"><span>${esc(k)}</span><i style="--w:${n/m*100}%"></i><b>${n}</b></button>`).join('')};
+  const cats=count(b,'cat'),kinds=count(b,'type'),langs=count(b.filter(x=>x.lang!=='From scratch'),'lang');
+  chart('mcat',cats,'cat');chart('mtype',kinds,'type');
+  // the left side is categories + a heading row + build types; the right side keeps to the same number of rows
+  const room=cats.length+1+kinds.length,over=langs.length>room;
+  chart('msrc',over?langs.slice(0,room-1):langs,'src');
+  if(over){const rest=langs.slice(room-1);$('msrc').insertAdjacentHTML('beforeend',`<button class="bar" data-more><span>${rest.length} more</span><i style="--w:${Math.min(100,rest.reduce((n,x)=>n+x[1],0)/langs[0][1]*100)}%"></i><b>${rest.reduce((n,x)=>n+x[1],0)}</b></button>`)}
+}
+
+/* ---------- benchmarks */
+const KIND={'Binary Size':'#ff6b7c','Speed':'#ff4057','Build Time':'#ff93ae','Startup RAM':'#c08a9b'};
+function drawBench(){
+  const kinds=count(D.bench,'kind');
+  if(benchKind!=='All'&&!kinds.some(k=>k[0]===benchKind))benchKind='All';
+  $('bchips').innerHTML=[['All',D.bench.length],...kinds].map(([k,n])=>`<button class="chip" data-kind="${esc(k)}" aria-pressed="${k===benchKind}">${esc(k.toLowerCase().replace('ram','RAM'))}<i class="n">${n}</i></button>`).join('');
+  const list=D.bench.filter(b=>benchKind==='All'||b.kind===benchKind),show=benchAll||benchKind!=='All'?list:list.slice(0,8);
+  $('tiles').innerHTML=show.map(b=>{
+    const m=b.fac.match(/^(~?[\d.,]+×)\s*(.*)$/),big=m?m[1]:b.after.replace(/ total.*/,''),rest=m?m[2]:/total/.test(b.after)?'total size':'';
+    const k=b.x>1?1/b.x:0;
+    const bars=k?`<div class="bars"><div>${esc(b.before)}<i style="--w:100%;--k:1"></i></div><div class="a">${esc(b.after)}<i style="--w:${(k*100).toFixed(2)}%;--k:${k.toFixed(3)}"></i></div></div>`:`<div class="bars"><div class="a">Built from scratch, so there is no before.</div></div>`;
+    const hit=D.builds.find(x=>x.name===b.name);
+    return`<article class="tile"><div class="f n">${esc(big)}<small>${esc(rest)}</small></div>${bars}<h3>${hit?`<a href="#${hit.slug}">${esc(b.name)}</a>`:esc(b.name)}</h3><p>${esc(b.who)}</p><p>${arrow(b.src)}</p><p class="why">${esc(b.note)}</p><div class="ft"><span class="tag" style="color:${KIND[b.kind]||'#a2a2a2'}">${esc(b.kind)}</span>${link(b.post,'X post ↗')}</div></article>`}).join('');
+  const m=$('bmore');m.hidden=benchKind!=='All'||D.bench.length<=8;m.textContent=benchAll?'show fewer':`show all ${D.bench.length} benchmarks`;
+}
+
+/* ---------- directory */
+const phone=matchMedia('(max-width:720px)');
+function matches(){
+  const words=F.q.toLowerCase().split(/\s+/).filter(Boolean);
+  return D.builds.filter(b=>(F.type==='All'||b.type===F.type)&&(!F.cat||b.cat===F.cat)&&(!F.src||b.lang===F.src)&&words.every(w=>`${b.name} ${b.builder} ${b.handle} ${b.sum} ${b.metric} ${b.src} ${b.lang} ${b.cat} ${b.type}`.toLowerCase().includes(w)))
+   .sort((a,b)=>{const x=a[F.sort],y=b[F.sort];return(typeof x==='string'?x.localeCompare(y,'en',{sensitivity:'base'}):x-y)*F.dir||a.rank-b.rank});
+}
+const links=b=>link(b.post,'X post ↗')+link(b.code,/github\.com|gitlab\.com/.test(b.code)?'code ↗':'demo ↗')+link(b.demo,'demo ↗');
+const repo=b=>(b.code.match(/^https:\/\/github\.com\/[^\/]+\/[^\/?#]+/)||[])[0]||'';
+const from=b=>b.lang==='From scratch'?'built from scratch':(b.lang==='Not stated'?'source not stated':esc(b.src))+' <span class="arr">→</span> Blood';
+const card=b=>`<article class="card" id="${b.slug}"><div class="badges"><span class="n">#${b.rank} <span class="t">${esc(b.type.toLowerCase())}</span></span><span>${esc(b.cat)}</span></div><h3><a href="#${b.slug}">${esc(b.name)}</a></h3><p class="by n">${esc(b.builder)} <a href="${esc(b.profile)}" target="_blank" rel="noopener noreferrer">${esc(b.handle)}</a>, ${plural(b.followers,'follower')}</p><p class="met n${b.metric.length<=30?' big':''}">${arrow(b.metric)}</p><p class="from">${from(b)}</p><p class="sum">${esc(b.sum)}</p>${b.note?`<p class="cav">note: ${esc(b.note)}</p>`:''}<footer><div class="n"><span><b>${fmt(b.views)}</b> views, <b>${fmt(b.likes)}</b> likes</span><span class="links">${links(b)}</span></div><a class="cta" href="#${b.slug}"><span>see the post, share the card</span><span class="arr">+</span></a></footer></article>`;
+const COLS=[['#','rank',1],['project','name'],['builder','handle'],['type','type'],['category','cat'],['source','src'],['headline metric'],['views','views',1],['likes','likes',1],['links']];
+const row=b=>`<tr id="${b.slug}"><td class="r">${b.rank}</td><td><button class="open" aria-expanded="false">${esc(b.name)}</button></td><td>${esc(b.builder)}<br><a href="${esc(b.profile)}" target="_blank" rel="noopener noreferrer">${esc(b.handle)}</a></td><td>${esc(b.type)}</td><td>${esc(b.cat)}</td><td>${esc(b.src)}</td><td class="m">${arrow(b.metric)}</td><td class="r">${fmt(b.views)}</td><td class="r">${fmt(b.likes)}</td><td><span class="tl">${links(b)}<a href="#${b.slug}">share</a></span></td></tr><tr hidden><td></td><td colspan="9"><p class="sum">${esc(b.sum)}</p>${b.note?`<p class="cav">note: ${esc(b.note)}</p>`:''}</td></tr>`;
+function drawList(){
+  const l=matches(),tableView=F.view==='table'&&!phone.matches;
+  $('list').innerHTML=!l.length?`<div class="none">No builds match these filters.<br><button class="reset" data-reset>reset filters</button></div>`:
+   tableView?`<div class="tw"><table class="n"><thead><tr>${COLS.map(([t,k,r])=>`<th class="${r?'r':''}"${k===F.sort?` aria-sort="${F.dir>0?'ascending':'descending'}"`:''}>${k?`<button data-sort="${k}">${t}${k===F.sort?` <span class="arr">${F.dir>0?'▲':'▼'}</span>`:''}</button>`:`<span>${t}</span>`}</th>`).join('')}</tr></thead><tbody>${l.map(row).join('')}</tbody></table></div>`:
+   `<div class="cards">${l.map(card).join('')}</div>`;
+  $('count').textContent=`showing ${l.length} of ${plural(D.builds.length,'build')}`;
+  $('reset').hidden=!(F.q||F.type!=='All'||F.cat||F.src);
+  document.querySelectorAll('#types .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.type===F.type));
+  if($('q').value!==F.q)$('q').value=F.q;
+  $('cat').value=F.cat;$('src').value=F.src;$('sort').value=F.sort;
+  $('vc').setAttribute('aria-pressed',F.view==='cards');$('vt').setAttribute('aria-pressed',F.view==='table');
+}
+const set=(o,go)=>{Object.assign(F,o);drawList();if(go)$('builds').scrollIntoView()};
+const reset=()=>set({q:'',type:'All',cat:'',src:''});
+const sortBy=k=>set({sort:k,dir:F.sort===k?-F.dir:['views','likes','followers'].includes(k)?-1:1});
+
+/* ---------- builders, grouped from the builds */
+function drawPeople(){
+  const m=new Map();
+  for(const b of D.builds){const k=b.handle.toLowerCase();if(!m.has(k))m.set(k,{...b,views:0,likes:0,list:[]});const p=m.get(k);p.views+=b.views;p.likes+=b.likes;p.followers=Math.max(p.followers,b.followers);p.list.push(b)}
+  const all=[...m.values()].sort((a,b)=>b.followers-a.followers),show=peopleAll?all:all.slice(0,12);
+  $('people').innerHTML=show.map(p=>`<article class="who"><div><h3>${esc(p.builder)}</h3><a href="${esc(p.profile)}" target="_blank" rel="noopener noreferrer">${esc(p.handle)} ↗</a></div><div class="fo">${fmt(p.followers)}<small>followers</small></div><div class="full">${p.list.map(b=>`<div><button data-handle="${esc(p.handle)}">${esc(b.name)}</button></div>`).join('')}<p>${plural(p.list.length,'project')}, ${plural(p.views,'view')}, ${plural(p.likes,'like')}</p></div></article>`).join('');
+  $('pmore').hidden=all.length<=12;$('pmore').textContent=peopleAll?'show fewer':`show all ${all.length} builders`;
+}
+
+function apply(raw){
+  const key=JSON.stringify(raw);if(key===rawKey)return true;
+  const d=parse(raw);if(!d.builds.length||!d.bench.length)return false;
+  rawKey=key;D=d;drawStatic();drawBench();drawList();drawPeople();drawPosts();return true;
+}
+
+/* ---------- events */
+$('q').addEventListener('input',e=>set({q:e.target.value}));
+for(const k of['cat','src'])$(k).addEventListener('change',e=>set({[k]:e.target.value}));
+$('sort').addEventListener('change',e=>set({sort:e.target.value,dir:['rank','name'].includes(e.target.value)?1:-1}));
+$('vc').onclick=()=>set({view:'cards'});$('vt').onclick=()=>set({view:'table'});$('reset').onclick=reset;
+$('types').onclick=e=>{const c=e.target.closest('[data-type]');if(c)set({type:c.dataset.type})};
+$('bchips').onclick=e=>{const c=e.target.closest('[data-kind]');if(!c)return;benchKind=c.dataset.kind;drawBench();race();$('bchips').querySelector('[aria-pressed=true]')?.focus()};
+$('bmore').onclick=()=>{benchAll=!benchAll;drawBench();if(!benchAll)$('benchmarks').scrollIntoView()};
+$('pmore').onclick=()=>{peopleAll=!peopleAll;drawPeople();if(!peopleAll)$('builders').scrollIntoView()};
+$('list').onclick=e=>{const s=e.target.closest('[data-sort]'),o=e.target.closest('.open');if(s){const k=s.dataset.sort;sortBy(k);$('list').querySelector(`[data-sort="${k}"]`)?.focus()}else if(o){const r=o.closest('tr').nextElementSibling;r.hidden=!r.hidden;o.setAttribute('aria-expanded',!r.hidden)}else if(e.target.closest('[data-reset]'))reset()};
+$('mix').onclick=e=>{const b=e.target.closest('.bar');if(b&&'more'in b.dataset){$('builds').scrollIntoView();$('src').focus({preventScroll:true})}else if(b)set({q:'',type:'All',cat:'',src:'',[b.dataset.key]:b.dataset.val},true)};
+$('people').onclick=e=>{const b=e.target.closest('[data-handle]');if(b)set({q:b.dataset.handle,type:'All',cat:'',src:''},true)};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus()}});
+phone.addEventListener('change',drawList);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#build-"]');if(a){e.preventDefault();const id=a.getAttribute('href').slice(1);try{history.replaceState(null,'','#'+id)}catch{}feature(id)}});
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#build-'))feature(location.hash.slice(1))});
+
+/* bars grow at one shared speed, so the shorter one finishes first */
+function race(){const t=$('tiles');if(calm.matches){t.className='tiles';return}t.className='tiles wait';void t.offsetWidth;requestAnimationFrame(()=>t.className='tiles run')}
+const seenBench=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){seenBench.disconnect();race()}},{threshold:.12});
+
+/* ---------- share card: drawn per build, 1600 x 900 */
+const inClaude=!!window.claude?.use;
+const short=b=>b.name.replace(/\s*\([^)]*\)\s*$/,'')||b.name;
+function wrapText(c,t,w,max){const out=[];let l='';for(const x of t.split(' ')){const n=l?l+' '+x:x;if(l&&c.measureText(n).width>w){out.push(l);l=x}else l=n}out.push(l);if(out.length>max){out.length=max;out[max-1]=out[max-1].replace(/[;,]?$/,'')+' …'}return out}
+function drawCard(b,c,scale=1){
+  c.width=1600*scale;c.height=900*scale;const g=c.getContext('2d');g.scale(scale,scale);
+  const A='"Anton",Impact,sans-serif',M='"IBM Plex Mono",ui-monospace,monospace',seed=[...b.slug].reduce((n,x)=>(n*31+x.charCodeAt(0))%9973,7);
+  g.fillStyle='#090909';g.fillRect(0,0,1600,900);g.textBaseline='alphabetic';
+  g.fillStyle='#dc1f3a';g.beginPath();g.moveTo(96,66);g.lineTo(114,66);g.lineTo(100,108);g.lineTo(82,108);g.fill();
+  g.fillStyle='#fff3ec';g.font=`400 44px ${A}`;g.fillText('BUILT WITH BLOOD',132,106);
+  g.textAlign='right';g.font=`500 30px ${M}`;g.fillStyle='#e6e6e6';g.fillText(b.handle,1520,99);g.textAlign='left';
+  const name=short(b).toUpperCase();let fs=300,ls;
+  for(;fs>84;fs-=6){g.font=`400 ${fs}px ${A}`;ls=wrapText(g,name,1440,3);if(ls.every(l=>g.measureText(l).width<=1440)&&ls.length*fs*1.06<=(ls.length>1?330:320))break}
+  let y=170;g.fillStyle='#dc1f3a';for(const l of ls){y+=fs*1.02;g.fillText(l,76,y)}
+  y+=26;
+  const ms=b.metric.length<=34?52:40;g.font=`700 ${ms}px ${M}`;
+  for(const l of wrapText(g,b.metric.replace(/(\d) (?=[a-zA-Z]{1,3}\b)/g,'$1\u00a0').replace(/ → /g,'\u00a0→\u00a0'),1440,2)){y+=ms*1.28;let x=80;for(const p of l.split(/(→)/)){g.fillStyle=p==='→'?'#dc1f3a':'#fff3ec';g.fillText(p,x,y);x+=g.measureText(p).width}}
+  y+=54;g.font=`400 32px ${M}`;g.fillStyle='#a2a2a2';g.fillText('built by '+b.builder,80,y);
+  const cw=14.4,rh=27,base=Math.max(y+46,690),sf=x=>base+26*Math.sin(x*.0052+seed)+13*Math.sin(x*.0131+seed*1.7)+5*Math.sin(x*.031-seed);
+  const cols=['#dc1f3a','#b01b31','#7d1b2b','#541a26'],t=(short(b).toLowerCase().replace(/\s+/g,'-')+' ').repeat(1+Math.ceil(160/(name.length+1)));
+  g.font=`500 24px ${M}`;
+  for(let i=0;i*cw<1600;i++){const x=i*cw,s=sf(x);g.fillStyle='#ff4057';g.fillRect(x,s,cw-1.6,25);
+    for(let r=0;;r++){const yy=s+52+r*rh;if(yy>930)break;const k=(r+hash(i,r)*1.3)/8;g.fillStyle=cols[Math.min(3,Math.floor(k*4))];g.fillText(t[(i+r*5)%t.length],x,yy)}}
+  const tx=80+seed%300,ty=sf(tx+230)-6,sl=Math.atan((sf(tx+330)-sf(tx+130))/200);
+  g.save();g.translate(tx+230,ty+34);g.rotate(sl*.7);g.fillStyle='#4c1f2e';g.fillRect(-242,-48,514,102);g.fillStyle='#090909';g.fillRect(-240,-46,510,94);
+  g.fillStyle='#fff3ec';g.font=`500 30px ${M}`;g.fillText('featured build',-214,-6);g.fillStyle='#a2a2a2';g.font=`400 24px ${M}`;g.fillText('independent community directory',-214,28);g.restore();
+}
+const fontsIn=()=>Promise.all(['400 40px "Anton"','400 20px "IBM Plex Mono"','500 20px "IBM Plex Mono"','700 20px "IBM Plex Mono"'].map(f=>document.fonts.load(f).catch(()=>{})));
+
+/* ---------- X posts. Real embeds on a normal website; claude.ai blocks x.com, so there the card and summary stay. */
+let xReady;
+const loadX=()=>xReady??=inClaude?Promise.reject(Error('embeds blocked')):lib('https://platform.twitter.com/widgets.js').then(()=>new Promise(r=>window.twttr.ready(r)));
+const postId=b=>(b.post.match(/status\/(\d+)/)||[])[1];
+const fallback=b=>`<div class="fb"><canvas class="art" role="img" aria-label="${esc(b.name)}: ${esc(b.metric)}"></canvas><h3>${esc(b.builder)}</h3><p class="by n">${esc(b.handle)}, ${plural(b.views,'view')}, ${plural(b.likes,'like')}</p><p class="sum">${esc(b.sum)}</p>${url(b.post)?`<a class="go" href="${esc(b.post)}" target="_blank" rel="noopener noreferrer">read the post on X ↗</a>`:''}</div><div class="x"><div></div></div>`;
+function embed(el,b,art=true){
+  if(el.dataset.on)return;el.dataset.on=1;
+  if(art)fontsIn().then(()=>{const c=el.querySelector('.art');if(c)drawCard(b,c,.5)});else el.querySelector('.art')?.remove();
+  const id=postId(b);if(!id)return;
+  loadX().then(()=>{const box=el.querySelector('.x>div');if(!box)return;
+    // the post replaces the summary once X reports a real height; if it was deleted, the summary stays
+    const ro=new ResizeObserver(()=>{if(box.offsetHeight>150){el.classList.add('live');ro.disconnect()}});ro.observe(box);
+    window.twttr.widgets.createTweet(id,box,{theme:'dark',dnt:true,conversation:'none',align:'center'})}).catch(()=>{});
+}
+/* a sideways slider: posts load as they come near, once the section itself is close */
+let postKey='',postsNear=false;
+const wall=$('wall');if(inClaude)wall.classList.add('plain'); // no embeds there, so cards fit their text
+const fits=new ResizeObserver(es=>es.forEach(e=>{const c=e.target.closest('.clip');c?.classList.toggle('cut',c.scrollHeight>c.clientHeight+4)}));
+const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);const b=D.builds.find(x=>x.slug===e.target.dataset.slug);if(b)embed(e.target,b)}}),{root:wall,rootMargin:'0px 500px'});
+const watch=()=>{if(postsNear)wall.querySelectorAll('.post:not([data-on])').forEach(p=>near.observe(p))};
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();postsNear=true;watch()}},{rootMargin:'600px 0px'}).observe(wall);
+const postHtml=b=>`<article class="post" data-slug="${b.slug}"><div class="clip">${fallback(b)}</div><a class="feat" href="#${b.slug}"><b>${esc(b.name)}</b><span>feature page</span></a></article>`;
+function drawPosts(){
+  const all=early(D.builds.filter(b=>b.post).sort((a,b)=>b.views-a.views),2);
+  const key=all.map(b=>b.slug+b.post+b.metric+b.sum).join();
+  if(key===postKey)return; // unchanged: keep the posts that already loaded
+  postKey=key;fits.disconnect();wall.innerHTML=all.map(postHtml).join('');wall.scrollLeft=0;measure();
+  wall.querySelectorAll('.fb,.x').forEach(x=>fits.observe(x));watch();ends();
+}
+function ends(){$('pprev').disabled=wall.scrollLeft<8;$('pnext').disabled=wall.scrollLeft+wall.clientWidth>wall.scrollWidth-8}
+function slide(d){const c=wall.firstElementChild;if(!c)return;const w=c.offsetWidth+parseFloat(getComputedStyle(wall).columnGap),n=Math.max(1,Math.floor(Math.min(1240,wall.clientWidth)/w));wall.scrollBy({left:d*n*w,behavior:calm.matches?'auto':'smooth'})}
+$('pprev').onclick=()=>slide(-1);$('pnext').onclick=()=>slide(1);
+wall.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);
+wall.addEventListener('keydown',e=>{if(e.target===wall&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();slide(e.key==='ArrowLeft'?-1:1)}});
+
+/* ---------- the mascot: a blood cell in a hard hat. It runs along the tops of the cards as you scroll,
+   hops the gaps, and leaves one unbroken trail that ties each post to the next. */
+const rc=$('runner'),rx=rc.getContext('2d');
+const SPRITE=['......CCCC......','....CCCCCCCC....','...CCcCCCCcCC...','...CCcCCCCcCC...','..cccccccccccccc','...BBRRRRRRRR...','..BBRRRRRRRRRR..','..BRRRRRWERWER..','..BRRRRRWERWER..','..RRRRRRRRRRRR..','..RDRRRRRDDRRR..','...DRRRRRRRRR...','....DDDDDDDD....'];
+const INK={C:'#fff3ec',c:'#c9aea4',B:'#ff4057',R:'#dc1f3a',D:'#8f1528',W:'#fff3ec',E:'#090909'};
+const G={x0:0,w:400,step:420,n:0,air:92,W:0,px:4};
+let sx=null,pwx=0,vel=0,face=1,gait=0,painted=0,grow=[],spray=[],hoverX=null,rOn=false,rRaf=0,rT=0,onCard=-1,wasAir=false,blink=120,clock=0;
+function measure(){
+  const a=wall.children[0],b=wall.children[1];if(!a)return;
+  const wl=wall.getBoundingClientRect().left,dpr=Math.min(2,devicePixelRatio||1);
+  G.x0=a.getBoundingClientRect().left-wl+wall.scrollLeft;G.w=a.offsetWidth;G.step=b?b.offsetLeft-a.offsetLeft:G.w+20;G.n=wall.children.length;
+  G.air=parseFloat(getComputedStyle(wall).paddingTop);G.W=wall.clientWidth;G.px=G.W<=720?3:4;
+  rc.width=G.W*dpr;rc.height=(G.air+26)*dpr;rx.setTransform(dpr,0,0,dpr,0,0);onCard=-1;runnerPaint();
+}
+const cardAt=wx=>Math.max(0,Math.min(G.n-1,Math.floor((wx-G.x0+(G.step-G.w)/2)/G.step)));
+const mid2=i=>G.x0+i*G.step+G.w/2;
+// height above the card tops depends only on position, so the hop always lines up with the gap
+const lift=wx=>{const g=(wx-G.x0-G.w-(G.step-G.w)/2)/G.step,k=Math.round(g),d=(g-k)*G.step,reach=G.px*15;return k<0||k>=G.n-1||Math.abs(d)>reach?0:G.px*7*(1-(d/reach)**2)};
+function aim(){
+  if(hoverX!=null)return mid2(cardAt(hoverX+wall.scrollLeft))-wall.scrollLeft;
+  // page scroll carries it from the first visible card to the last fully visible one
+  const t=rc.getBoundingClientRect().top/innerHeight,p=Math.max(0,Math.min(1,(.82-t)/.5)),seen=Math.max(1,Math.floor((Math.min(G.W,G.x0+1240)-G.x0+G.step-G.w+4)/G.step));
+  const from=seen>1?G.x0+G.w/2:G.x0+G.w*.2,to=seen>1?mid2(seen-1):G.x0+G.w*.8;
+  return from+(to-from)*p;
+}
+const rnd=i=>{const n=Math.sin(i*91.7)*43758.5453;return n-Math.floor(n)};
+function runnerStep(){
+  clock++;const t=aim();if(sx==null){sx=G.x0+G.w/2;pwx=sx+wall.scrollLeft}
+  sx+=Math.max(-9,Math.min(9,(t-sx)*.09));
+  let wx=sx+wall.scrollLeft;const last=mid2(G.n-1)+G.w*.3;if(wx>last){wx=last;sx=wx-wall.scrollLeft}
+  const d=wx-pwx;pwx=wx;vel+=(d-vel)*.35;if(Math.abs(d)>.6)face=d>0?1:-1;gait+=Math.min(.55,Math.abs(vel)*.075);
+  painted=Math.max(painted,wx);
+  const up=lift(wx),c=cardAt(wx);
+  if(c!==onCard){onCard=c;[...wall.children].forEach((p,i)=>p.classList.toggle('on',i===c))}
+  if(wasAir&&up<=0){const el=wall.children[c];el.classList.remove('dip');void el.offsetWidth;el.classList.add('dip');for(let i=0;i<7;i++)spray.push({x:wx+(Math.random()-.5)*20,y:0,vx:(Math.random()-.5)*3.4,vy:-1.4-Math.random()*2.2})}
+  wasAir=up>0;
+  if(Math.abs(vel)>3&&!up&&clock%4===0)spray.push({x:wx-face*G.px*5,y:-2,vx:-face*(.4+Math.random()*1.4),vy:-.8-Math.random()*1.3});
+  spray=spray.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.2;return p.y<16});
+  for(let i=Math.max(0,Math.floor((wall.scrollLeft-40)/20)),e=(wall.scrollLeft+G.W+40)/20;i<e;i++)if(i*20<painted)grow[i]=Math.min(1,(grow[i]||0)+.018);
+  if(clock>blink+7)blink=clock+90+Math.random()*160;
+}
+function runnerPaint(){
+  if(!G.n)return;const s=wall.scrollLeft,top=G.air,P=G.px;rx.clearRect(0,0,G.W,top+26);
+  // trail: a wet edge on each card, a sagging strand across each gap
+  const start=mid2(0)-G.w*.36,u=5;
+  for(let wx=Math.max(start,Math.floor(s/u)*u);wx<Math.min(painted,s+G.W);wx+=u){
+    const r=wx-G.x0,k=Math.floor(r/G.step),o=r-k*G.step,x=wx-s;if(o>=G.w)continue;
+    const y=top-4+Math.sin(wx*.05)*.9;
+    rx.fillStyle='#ff4057';rx.fillRect(x,y,u-1,2);rx.fillStyle='#dc1f3a';rx.fillRect(x,y+2,u-1,4);
+  }
+  for(let k=Math.max(0,Math.floor((s-G.x0)/G.step)-1);k<G.n-1;k++){ // strands grow with the runner, then hang between cards
+    const a=G.x0+k*G.step+G.w-3,b=a+G.step-G.w+6;if(a-s>G.W||painted<=a)break;const f=Math.min(1,(painted-a)/(b-a));
+    for(const[c,lw,dy]of[['#dc1f3a',5,0],['#ff4057',2,-1.5]]){rx.strokeStyle=c;rx.lineWidth=lw;rx.beginPath();for(let q=0;q<=10;q++){const g=q/10*f;rx.lineTo(a-s+(b-a)*g,top-1+dy+Math.sin(g*Math.PI)*10)}rx.stroke()}
+  }
+  for(let i=Math.max(0,Math.floor(s/20)-1);i*20<Math.min(painted,s+G.W);i++){const wx=i*20+rnd(i)*9,o=(wx-G.x0)%G.step;
+    if(wx<start||o<8||o>G.w-12||rnd(i+.5)<.45)continue;
+    const len=(4+rnd(i+.2)*9)*(1-(1-(grow[i]||0))**3);rx.fillStyle='#dc1f3a';rx.fillRect(wx-s,top+2,4,len);rx.fillStyle='#ff4057';rx.fillRect(wx-s,top+2+len-3,4,3)}
+  rx.fillStyle='#dc1f3a';for(const p of spray)rx.fillRect(p.x-s,top-4+p.y,3,3);
+  if(sx==null)return;
+  const wx=sx+s,up=lift(wx),run=Math.abs(vel)>.5,bob=run?Math.abs(Math.sin(gait*Math.PI))*P*.8:Math.sin(clock*.06)*P*.22,shut=clock>=blink&&clock<blink+7;
+  const feet=top-4-up,w=16*P,h=SPRITE.length*P;
+  rx.save();rx.translate(Math.round(sx),Math.round(feet-2*P-h-bob));rx.scale(face,1);
+  if(run)rx.transform(1,0,-.1,1,h*.1,0); // leans into the run
+  SPRITE.forEach((row,j)=>{for(let i=0;i<16;i++){let c=row[i];if(c==='.')continue;if(shut&&(c==='W'||c==='E'))c=j===8?'D':'R';rx.fillStyle=INK[c];rx.fillRect(i*P-w/2,j*P,P+.3,P+.3)}});
+  rx.restore();
+  rx.save();rx.translate(Math.round(sx),feet);rx.scale(face,1);rx.fillStyle='#8f1528';
+  for(const q of[0,1]){const a=gait*Math.PI+q*Math.PI,fx=up?(q?2.5:-4):run?Math.cos(a)*2.6-1:(q?1.4:-3.4),fy=up?-1.2:run?Math.max(0,Math.sin(a))*1.5:0;
+    rx.fillRect(fx*P,-(2.2+fy)*P-bob*.4,P*1.4,P*(1.6)+bob*.4);rx.fillStyle='#ff4057';rx.fillRect(fx*P,-(.9+fy)*P,P*2.2,P*.9);rx.fillStyle='#8f1528'}
+  rx.restore();
+}
+function runnerLoop(t){rRaf=requestAnimationFrame(runnerLoop);if(t-rT<15)return;rT=t;runnerStep();runnerPaint()}
+function mascotRun(){
+  cancelAnimationFrame(rRaf);if(!G.n)return;
+  if(calm.matches){sx=G.x0+G.w/2;vel=0;painted=1e9;grow=Array.from({length:Math.ceil(wall.scrollWidth/20)},()=>1);runnerPaint()}
+  else if(rOn&&!document.hidden)rRaf=requestAnimationFrame(runnerLoop);
+}
+new IntersectionObserver(es=>{rOn=es.at(-1).isIntersecting;mascotRun()}).observe(rc);
+document.addEventListener('visibilitychange',mascotRun);calm.addEventListener('change',mascotRun);
+new ResizeObserver(()=>{measure();mascotRun()}).observe(wall);
+wall.addEventListener('scroll',()=>{if(calm.matches)runnerPaint()},{passive:true});
+wall.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')hoverX=e.clientX-wall.getBoundingClientRect().left});
+wall.addEventListener('pointerleave',()=>hoverX=null);
+
+/* ---------- feature page */
+const dlg=$('dlg');let cur=null,blob=null,blobUrl='',as='me';
+const pageUrl=b=>/^https?:$/.test(location.protocol)&&!inClaude?location.origin+location.pathname+'#'+b.slug:'';
+function draftText(b){
+  const m=b.metric.length>110?b.metric.slice(0,107).replace(/\s+\S*$/,'')+'…':b.metric;
+  const first=as==='me'?`My build ${short(b)} is featured in Built with Blood, the community directory of things built in Blood.`:`${short(b)} by ${b.handle} is featured in Built with Blood, the community directory of things built in Blood.`;
+  return[first,m,[pageUrl(b),b.post].filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
+}
+function drawShare(){
+  const t=draftText(cur);$('draft').textContent=t;$('dx').href='https://x.com/intent/post?text='+encodeURIComponent(t);
+  dlg.querySelectorAll('[data-as]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.as===as));
+}
+async function feature(id){
+  const b=D.builds.find(x=>x.slug===id);if(!b)return;
+  cur=b;blob=null;as='me';$('toast').textContent='';$('dname').textContent=b.name;
+  $('dmeta').innerHTML=`<p class="by n">${esc(b.builder)} <a href="${esc(b.profile)}" target="_blank" rel="noopener noreferrer">${esc(b.handle)}</a>, ${plural(b.followers,'follower')}</p><p class="met n">${arrow(b.metric)}</p><p class="from">${from(b)}</p>${b.note?`<p class="cav">note: ${esc(b.note)}</p>`:''}<p class="links">${links(b)}</p>${repo(b)?`<a class="ghost starb" href="${esc(repo(b))}" target="_blank" rel="noopener noreferrer"><span class="arr">★</span> star on GitHub</a>`:''}`;
+  const p=$('dpost');p.className='dpost post';delete p.dataset.on;p.innerHTML=fallback(b);
+  $('dlink').hidden=!pageUrl(b);drawShare();$('dshot').removeAttribute('src');$('dshot').alt=`Share card for ${b.name}: ${b.metric}`;
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;document.documentElement.style.overflow='hidden';
+  embed(p,b,false);
+  await fontsIn();if(cur!==b)return;
+  const c=document.createElement('canvas');drawCard(b,c);
+  c.toBlob(x=>{if(cur!==b||!x)return;blob=x;URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(x);$('dshot').src=blobUrl;
+    try{$('dshare').hidden=inClaude||!matchMedia('(pointer:coarse)').matches||!navigator.canShare?.({files:[file()]})}catch{}},'image/png');
+}
+const file=()=>new File([blob],cur.slug.replace('build-','')+'-built-with-blood.png',{type:'image/png'});
+const say=t=>$('toast').textContent=t;
+async function copyImage(){if(!blob)throw Error('not ready');await navigator.clipboard.write([new ClipboardItem({'image/png':blob})])}
+$('dx').onclick=()=>{copyImage().then(()=>say('Card copied. Paste it into your post.'),()=>say(saver?'Save the card and attach it to your post.':'Right-click or hold the card to copy it, then add it to your post.'))};
+$('dcopy').onclick=()=>copyImage().then(()=>say('Card copied.'),()=>say(saver?'Copying images is blocked here. Save the card instead.':'Copying images is blocked here. Right-click or hold the card instead.'));
+$('dlink').onclick=()=>navigator.clipboard.writeText(pageUrl(cur)).then(()=>say('Link copied. It opens this feature page.'),()=>say(pageUrl(cur)));
+$('dshare').onclick=()=>navigator.share({files:[file()],text:draftText(cur)}).catch(()=>{});
+let saver=null;
+if(inClaude)window.claude.use('downloads').then(d=>{if(d){saver=f=>d.save({filename:f.name,data:f});$('dsave').hidden=false}}).catch(()=>{});
+else{saver=async f=>{const a=document.createElement('a');a.href=blobUrl;a.download=f.name;a.click()};$('dsave').hidden=false}
+$('dsave').onclick=()=>{if(blob)saver(file()).then(()=>say('Card saved.'),()=>say('The card was not saved.'))};
+dlg.addEventListener('click',e=>{const c=e.target.closest('[data-as]');if(c){as=c.dataset.as;drawShare()}else if(e.target===dlg)dlg.close()});
+$('dclose').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{cur=null;document.documentElement.style.overflow='';$('dpost').innerHTML='';try{history.replaceState(null,'',location.pathname+location.search)}catch{}});
+
+/* ---------- live data */
+const csv=t=>{const rows=[[]];let c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===','){rows.at(-1).push(c);c=''}else if(ch==='\n'){rows.at(-1).push(c);c='';rows.push([])}else if(ch!=='\r')c+=ch}rows.at(-1).push(c);return rows.filter(r=>r.some(Boolean))};
+async function viaWeb(){ // any normal website can read the link-shared sheet
+  const get=async tab=>{const r=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tab)}`,{cache:'no-store'});if(!r.ok)throw Error(r.status);return csv(await r.text())};
+  const[builds,bench]=await Promise.all(TABS.map(get));return{builds,bench};
+}
+async function viaDrive(){ // inside claude.ai, outside requests are blocked: use the viewer's Google Drive connector
+  const mcp=await window.claude.use('mcp');if(!mcp)throw Error('no connector');
+  const res=await mcp.callTool('Google Drive','download_file_content',{fileId:SHEET,exportMimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  let b64='';const walk=v=>{if(b64)return;if(typeof v==='string'){if(v.startsWith('UEsDB'))b64=v;else if(v[0]==='{'||v[0]==='[')try{walk(JSON.parse(v))}catch{}}else if(v&&typeof v==='object')Object.values(v).forEach(walk)};walk(res);
+  if(!b64)throw Error('no file in reply');
+  if(!window.XLSX)await lib('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+  const wb=XLSX.read(b64,{type:'base64'}),get=t=>XLSX.utils.sheet_to_json(wb.Sheets[t],{header:1,defval:''});
+  return{builds:get(TABS[0]),bench:get(TABS[1])};
+}
+let busy=false,last=0;
+async function sync(){
+  if(busy)return;busy=true;const s=$('sync');s.textContent='checking the sheet';
+  try{
+    if(!apply(await(window.claude?.use?viaDrive():viaWeb())))throw Error('unexpected sheet layout');
+    last=Date.now();s.classList.add('live');s.textContent='live from the sheet, checked '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+  }catch(e){console.info('Sheet not reached, showing the last copy:',e?.message||e);
+    s.textContent=last?'could not reach the sheet, showing the last copy':'saved copy'+(asOf?` from ${asOf}`:'')+'. check the sheet';if(!last)s.classList.remove('live')}
+  busy=false;
+}
+$('sync').onclick=sync;
+
+/* ---------- hero: a pool of blood set in type. Its letters are the project names; each drop is a build. */
+const cv=$('blood'),cx=cv.getContext('2d'),hero=$('hero');
+const COLORS=['#ff4057','#dc1f3a','#b01b31','#7d1b2b','#541a26','#351119'];
+let W=0,H=0,cw=8,chh=15,cols=0,rows=0,base=0,h=[],v=[],drops=[],bits=[],floats=[],text='BLOOD ',tick=0,next=0,pick=0,raf=0,then=0,onscreen=true,lanes=4,topY=0,small=false;
+function size(){
+  const r=hero.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;small=W<=720;
+  cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const fs=small?11:13;chh=small?13:15;cx.font=`500 ${fs}px "IBM Plex Mono",ui-monospace,monospace`;cx.textBaseline='top';cw=cx.measureText('MMMMMMMMMM').width/10;
+  cols=Math.ceil(W/cw)+1;rows=Math.ceil(H/chh);
+  const p=$('pool').getBoundingClientRect();base=(p.top-r.top+p.height*(small?.42:.4))/chh;
+  topY=((small?$('sub'):document.querySelector('h1')).getBoundingClientRect().bottom-r.top)/chh+.4;
+  h=new Float32Array(cols);v=new Float32Array(cols);lanes=small?2:W<1050?3:5;
+  floats.forEach(f=>f.el.remove());floats=[];drops=[];bits=[];pick=0;
+}
+const surf=x=>{const i=Math.max(0,Math.min(cols-1,x|0));return base+h[i]+Math.sin(x*.045+tick*.035)*.55+Math.sin(x*.11-tick*.05)*.25};
+const push=(x,r,f)=>{for(let i=-r;i<=r;i++){const k=(x|0)+i;if(k>=0&&k<cols)v[k]+=f*(1-Math.abs(i)/(r+1))}};
+function spawn(force){
+  if(!D.builds.length)return;
+  const used=new Set([...floats,...drops].map(f=>f.lane)),free=[...Array(lanes).keys()].filter(l=>!used.has(l));
+  if(!free.length)return;
+  const lane=free[Math.floor(Math.random()*free.length)],b=early(D.builds,1)[pick++%D.builds.length];
+  const x=(lane+.5+(Math.random()-.5)*.12)/lanes*cols,r=1+Math.min(2.2,Math.log10(b.views+1)/2.2);
+  // on wide screens the intro text sits on the left, so drops there start below it
+  const y=!small&&x*cw<W*.5?($('sub').getBoundingClientRect().bottom-hero.getBoundingClientRect().top)/chh+1+r*2.7:topY;
+  drops.push({b,lane,x,y:force?base-1:y,vy:0,r,hang:force?0:16});
+}
+function land(d){
+  push(d.x,Math.round(d.r*2+2),.5+d.r*.42);
+  for(let i=0;i<d.r*7;i++)bits.push({x:d.x+(Math.random()-.5)*3,y:base-1,vx:(Math.random()-.5)*1.3,vy:-.2-Math.random()*.4*Math.sqrt(d.r)});
+  const a=document.createElement('a');a.className='buoy n';a.href='#'+d.b.slug;a.tabIndex=-1;a.innerHTML=`<b>${esc(d.b.name)}</b><span>${arrow(d.b.metric.length<=34?d.b.metric:fmt(d.b.views)+' views on X')}</span>`;
+  $('buoys').append(a);floats.push({el:a,lane:d.lane,x:d.x,age:0,life:330+Math.random()*150,w:a.offsetWidth,hh:a.offsetHeight});
+}
+function step(){
+  tick++;
+  for(let k=0;k<2;k++){
+    for(let i=0;i<cols;i++){const l=h[i?i-1:0],r=h[i<cols-1?i+1:i];v[i]=(v[i]+(l+r-2*h[i])*.22-h[i]*.006)*.982}
+    for(let i=0;i<cols;i++)h[i]=Math.max(-5,Math.min(5,h[i]+v[i]*.6))}
+  if(tick>=next){spawn();next=tick+(small?70:42)+Math.random()*40}
+  drops=drops.filter(d=>{if(d.hang>0){d.hang--;return true}d.vy=Math.min(1.5,d.vy+.045);d.y+=d.vy;if(d.y>=surf(d.x)-.5){land(d);return false}return true});
+  bits=bits.filter(p=>{p.vy+=.06;p.x+=p.vx;p.y+=p.vy;return p.y<surf(p.x)});
+  floats=floats.filter(f=>{if(!f.hover)f.age++;if(f.age>f.life+30){f.el.remove();return false}return true});
+}
+function paint(){
+  cx.clearRect(0,0,W,H);
+  const L=COLORS.map(()=>Array.from({length:rows},()=>null)),R=COLORS.map(()=>[]),box=(l,x,y,w=cw-1,hh=chh-1)=>R[l].push([x,y,w,hh]),put=(l,y,x,c)=>{if(y<0||y>=rows||x<0||x>=cols)return;(L[l][y]??=Array(cols).fill(' '))[x]=c};
+  const n=text.length;
+  for(let x=0;x<cols;x++){const s=surf(x),y0=Math.max(0,Math.ceil(s)+1);
+    box(0,x*cw,s*chh,cw-1,Math.min(y0-s,1.1)*chh);if(y0-s>1.1)box(1,x*cw,(s+1.1)*chh+1,cw-1,(y0-s-1.1)*chh-1);
+    for(let y=y0;y<rows;y++){const d=y-s,j=hash(x,y)*1.5,dd=(d+j)/(rows-base);
+      const l=dd<.17?1:dd<.36?2:dd<.58?3:dd<.82?4:5;
+      const c=text[((x+y*37+Math.floor(tick*(.05+.02*(y%3))*(y%2?1:-1)))%n+n)%n];
+      if(c!==' ')put(l,y,x,c)}}
+  for(const d of drops){const r=d.hang?d.r*(1-d.hang/22):d.r;
+    for(let y=-Math.ceil(r*2.6);y<=r;y++){const w=y>0?Math.sqrt(Math.max(0,r*r-y*y))*1.5:r*1.5*Math.pow(Math.max(0,1+y/(r*2.6)),1.5);
+      for(let x=-Math.floor(w);x<=Math.floor(w);x++)box(x<-w*.3?0:1,Math.round(d.x+x)*cw,(d.y+y)*chh)}}
+  for(const p of bits)box(1,p.x*cw,p.y*chh,4,4);
+  L.forEach((rs,l)=>{cx.fillStyle=COLORS[l];for(const b of R[l])cx.fillRect(...b);rs.forEach((r,y)=>{if(r)cx.fillText(r.join(''),0,y*chh)})});
+  for(const f of floats){const y=surf(f.x),sl=(surf(f.x+5)-surf(f.x-5))*chh/(10*cw),out=Math.max(0,(f.age-f.life)/30),inn=Math.min(1,f.age/8);
+    const px=Math.max(8,Math.min(W-f.w-8,f.x*cw-f.w/2));
+    f.el.style.transform=`translate(${px.toFixed(1)}px,${(y*chh-f.hh*.72+out*46).toFixed(1)}px) rotate(${(Math.atan(sl)*28).toFixed(2)}deg)`;f.el.style.opacity=inn*(1-out)}
+}
+function loop(t){raf=requestAnimationFrame(loop);if(t-then<32)return;then=t;step();paint()}
+function run(){cancelAnimationFrame(raf);raf=0;if(calm.matches){for(let i=0;i<lanes;i++)spawn(true);for(let i=0;i<45;i++){next=1e9;step()}paint()}else if(onscreen&&!document.hidden)raf=requestAnimationFrame(loop)}
+let px=0;
+hero.addEventListener('pointermove',e=>{if(calm.matches)return;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/cw,y=(e.clientY-r.top)/chh;if(y>base-3)push(x,3,Math.max(-.5,Math.min(.5,(Math.abs(e.clientX-px))*.025)));px=e.clientX});
+hero.addEventListener('click',e=>{if(calm.matches||e.target.closest('a'))return;const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/cw;if((e.clientY-r.top)/chh>base-3){push(x,6,1.7);for(let i=0;i<16;i++)bits.push({x,y:base-1,vx:(Math.random()-.5)*1.7,vy:-.4-Math.random()*.9})}});
+$('buoys').addEventListener('pointerover',e=>{const f=floats.find(f=>f.el.contains(e.target));if(f)f.hover=true});
+$('buoys').addEventListener('pointerout',e=>{const f=floats.find(f=>f.el.contains(e.target));if(f)f.hover=false});
+const heroSeen=new IntersectionObserver(es=>{onscreen=es.at(-1).isIntersecting;run()});
+let sized=0;const heroSize=new ResizeObserver(()=>{const w=hero.clientWidth*1e4+hero.clientHeight;if(w!==sized){sized=w;size();run()}});
+
+/* ---------- start */
+const boot=d=>{
+  if(d?.F)Object.assign(F,d.F);
+  apply(JSON.parse($('snapshot').textContent));
+  text=D.builds.map(b=>b.name.replace(/\s*\(.*\)/,'').replace(/\s+/g,'-').toLowerCase()).join(' ')+' ';
+  size();for(let i=0;i<Math.min(3,lanes);i++)spawn(i<2);heroSeen.observe(hero);heroSize.observe(hero);
+  document.fonts?.ready.then(()=>{sized=0;size();for(let i=0;i<2;i++)spawn(true);run()});
+  seenBench.observe($('tiles'));document.addEventListener('visibilitychange',()=>{run();if(!document.hidden&&last&&Date.now()-last>REFRESH_MS)sync()});
+  calm.addEventListener('change',()=>{size();run()});
+  if(calm.matches)$('tiles').className='tiles';
+  if(location.hash.startsWith('#build-'))setTimeout(()=>feature(location.hash.slice(1)),60);
+  sync();setInterval(()=>{if(!document.hidden&&last)sync()},REFRESH_MS);
+};
+window.claude?.hot?.snapshot?.(()=>({F}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
