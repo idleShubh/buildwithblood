@@ -205,7 +205,7 @@ async def main():
     langs = "Rust, Python, Go and Electron"
     head = meta(f"Built with Blood: {len(builds)} projects made in the Blood language",
                 f"{len(builds)} projects by {people} builders: rewrites from {langs}, and games, tools and apps built from scratch in Blood, with before and after numbers.",
-                "/", "/og.png", "Built with Blood, in large letters above a pool of blood made of project names") + "\n" + home_ld(builds, people, iso)
+                "/", "/preview.png", "Built with Blood, in large letters above a pool of blood made of project names") + "\n" + home_ld(builds, people, iso)
     out = tpl.replace("__HEAD__", head)
     for i, inner in parts.items():
         out, n = re.subn(rf'(<(\w+)[^>]*\bid="{i}"[^>]*>)(.*?)(</\2>)', lambda m: m[1] + inner + m[4], out, count=1, flags=re.S)
@@ -225,7 +225,7 @@ async def main():
     (PUB / "llms.txt").write_text(llms(builds, bench, people, as_of))
     mod = f"<lastmod>{iso}</lastmod>" if iso else ""
     (PUB / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc>{mod}</url>\n" for u in ["/"] + [path(b) for b in builds]) + "</urlset>\n")
-    (PUB / "robots.txt").write_text(f"# Search engines and AI agents are welcome. Plain-text version: {SITE}/llms.txt\nUser-agent: *\nContent-Signal: search=yes, ai-input=yes\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    (PUB / "robots.txt").write_text(f"# Search engines and AI agents are welcome. Plain-text version: {SITE}/llms.txt\nUser-agent: Twitterbot\nAllow: /\n\nUser-agent: *\nContent-Signal: search=yes, ai-input=yes\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     (PUB / "favicon.svg").write_text(ICON)
     (PUB / "site.webmanifest").write_text(json.dumps({"name": "Built with Blood", "short_name": "Built with Blood", "start_url": "/", "display": "browser", "background_color": "#090909", "theme_color": "#090909", "icons": [{"src": f"/icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png"} for n in (192, 512)]}) + "\n")
     (PUB / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/builds.json\n  Access-Control-Allow-Origin: *\n/llms.txt\n  Access-Control-Allow-Origin: *\n  Content-Type: text/plain; charset=utf-8\n/og/*\n  Cache-Control: public, max-age=3600\n")

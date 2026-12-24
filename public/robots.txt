@@ -1,4 +1,7 @@
 # Search engines and AI agents are welcome. Plain-text version: https://buildwithblood.com/llms.txt
+User-agent: Twitterbot
+Allow: /
+
 User-agent: *
 Content-Signal: search=yes, ai-input=yes
 Allow: /
