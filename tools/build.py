@@ -17,7 +17,7 @@ PUB, SITE = ROOT / "public", "https://buildwithblood.com"
 SHEET = "1MrBa6MlUSsBdeMNweAze9XMQ8JXirI7nEfKMMQx86dk"
 TABS = ("Builds Directory", "Standout Benchmarks")
 JOIN_POST = os.environ.get("JOIN_POST", "https://x.com/prasad_pilla/status/2136102143191113997")  # link of the X post where people share builds; the closing section stays hidden while this is empty
-CARD_VERSION = "2"  # raise to redraw every preview image
+CARD_VERSION = "3"  # raise to redraw every preview image
 e = lambda s: html.escape(str(s), quote=True)
 ld = lambda o: '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
 num = lambda n: f"{n:,}"
@@ -39,11 +39,21 @@ def from_xlsx(path):
     return [[[cell(c) for c in r] for r in w[t].iter_rows(values_only=True)] for t in TABS]
 
 
+INNER = re.compile(r"\bPrasad\b|\bX search\b|has (a video|images)|GitHub stars|low traction|left blank|already listed|^launch (video|post)|^repo owner", re.I)
+
+
+def public_note(n):
+    """Drop remarks on how a build was found, as publicNote does in the page. They stay in the sheet."""
+    keep = [x.strip().rstrip(".") for x in re.split(r"\.\s+", re.sub(r"\s*\(\d[\d,]* stars[^)]*\)", "", n, flags=re.I))]
+    return " ".join(x if re.search(r"https?://\S+$", x) else x + "." for x in keep if x and not INNER.search(x))
+
+
 def snapshot(builds, bench):
-    h = builds[0].index("X Handle")
+    h, c = builds[0].index("X Handle"), builds[0].index("Caveats / Notes")
     # thousands separators differ between sources, so they are dropped to keep rebuilds identical
     plain = lambda rows: [[re.sub(r"(?<=\d),(?=\d{3}\b)", "", c) if re.fullmatch(r"[\d,]+", c) else c for c in r] for r in rows]
     builds = [builds[0]] + [r for r in builds[1:] if r[h].startswith("@")]
+    builds = [builds[0]] + [[public_note(x) if i == c else x for i, x in enumerate(r)] for r in builds[1:]]
     if len(builds) < 2 or len(bench) < 2:
         raise SystemExit("The sheet came back empty or its headers changed. Nothing was written.")
     line = lambda rows: ",\n".join(json.dumps(r, ensure_ascii=False) for r in plain(rows))
@@ -180,6 +190,7 @@ async def main():
         await page.goto(SITE + "/", wait_until="domcontentloaded")
         await page.wait_for_function("self.R")
         data = await page.evaluate("({builds:R.D.builds,bench:R.D.bench,asOf:R.asOf})")
+        data["builds"].sort(key=lambda b: b["rank"])
         # agents get the whole directory in the HTML; the page trims long sections to "show all" when it starts
         await page.evaluate("for(const i of['bmore','pmore']){const b=document.getElementById(i);if(!b.hidden)b.click()}")
         parts = {i: await page.evaluate("i=>document.getElementById(i).innerHTML", i) for i in PRERENDER}

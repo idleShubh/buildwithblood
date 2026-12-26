@@ -223,7 +223,7 @@ dialog::backdrop{background:rgba(5,5,5,.86)}
 .met.big{font-size:24px;line-height:1.25}
 .from{font-size:13px;color:var(--text2);margin:6px 0 0}
 .sum{font-size:13.5px;line-height:1.6;color:var(--text2);margin:12px 0 0}
-.cav{font-size:13px;line-height:1.5;color:var(--rose);margin:10px 0 0}
+.cav{overflow-wrap:anywhere;font-size:13px;line-height:1.5;color:var(--rose);margin:10px 0 0}
 .card footer{margin-top:auto;padding-top:18px}
 .card footer>div{border-top:1px solid var(--line2);padding-top:6px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;font-size:12.5px;color:var(--muted);align-items:center}
 .card footer b{font-weight:500;color:var(--text)}
@@ -355,16 +355,24 @@ function parse(raw){
     const d=note.match(/as of ([A-Z][a-z]{2,8} \d{1,2}, \d{4})/);
     const demo=(note.match(/Live Demo:\s*(https:\/\/\S+)/i)||[])[1]||'';
     note=note.replace(/Live Demo:\s*https:\/\/\S+/i,'').replace(/Metrics self-reported by builder on X( \(as of [^)]*\))?\.?/i,'').trim();
+    note=publicNote(note);
     let slug='build-'+(name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x');
     seen[slug]=(seen[slug]||0)+1;if(seen[slug]>1)slug+='-'+seen[slug];
     const profile=url(r['X Profile URL'])||'https://x.com/'+encodeURIComponent(handle.slice(1));
     const code=url(r['GitHub / Demo URL']);
     builds.push({slug,rank:num(r.Rank)||builds.length+1,name,builder:String(r['Builder Name']),handle,followers:num(r['Builder Followers']),type:String(r['Build Type']).trim(),cat:String(r.Category).trim()||'Other',src:String(r['Source Language']).trim(),lang:lang(r['Source Language']),metric:String(r['Headline Metric']),sum:String(r['Summary / Description']),views:num(r['X Views']),likes:num(r['X Likes']),post:url(r['X Post URL']),code:code===profile?'':code,demo,profile,note,date:d?d[1]:''});
   }
+  [...builds].sort((a,b)=>b.views-a.views||a.rank-b.rank).forEach((b,i)=>b.rank=i+1); // numbered by views, whatever order the rows were added in
   const bench=table(raw.bench).filter(r=>String(r.Project).trim()&&String(r['Metric Type']).trim()).map(r=>{
     const fac=String(r['Improvement Factor']).trim(),m=fac.match(/([\d.,]+)\s*×/);
     return{name:String(r.Project).trim(),who:String(r['Builder (@handle)']),src:String(r['Source → Blood']),kind:String(r['Metric Type']).trim(),before:String(r.Before),after:String(r.After),fac,x:m?num(m[1]):0,note:String(r.Notes).replace(/\s*\(canvas standout\)/i,''),post:url(r['X Post URL'])}});
   return{builds,bench};
+}
+
+/* The sheet's notes also hold remarks on how a build was found. Those stay in the sheet; only what a reader needs is shown. */
+function publicNote(n){
+  const inner=/\bPrasad\b|\bX search\b|has (a video|images)|GitHub stars|low traction|left blank|already listed|^launch (video|post)|^repo owner/i;
+  return n.replace(/\s*\(\d[\d,]* stars[^)]*\)/gi,'').split(/\.\s+/).map(x=>x.trim().replace(/\.$/,'')).filter(x=>x&&!inner.test(x)).map(x=>/https?:\/\/\S+$/.test(x)?x:x+'.').join(' ');
 }
 
 /* Curated by the makers of bpip, so it gets an early spot in the wall and the pool. Ranks, sorting and numbers are never adjusted. */
@@ -506,13 +514,14 @@ function drawCard(b,c,scale=1,H=900){
   y+=26;
   const ms=b.metric.length<=34?52:40;g.font=`700 ${ms}px ${M}`;
   for(const l of wrapText(g,b.metric.replace(/(\d) (?=[a-zA-Z]{1,3}\b)/g,'$1\u00a0').replace(/ → /g,'\u00a0→\u00a0'),1440,2)){y+=ms*1.28;let x=80;for(const p of l.split(/(→)/)){g.fillStyle=p==='→'?'#dc1f3a':'#fff3ec';g.fillText(p,x,y);x+=g.measureText(p).width}}
-  y+=54;g.font=`400 32px ${M}`;g.fillStyle='#a2a2a2';g.fillText('built by '+b.builder,80,y);
+  y+=54;g.font=`400 32px ${M}`;g.fillStyle='#a2a2a2';g.fillText('built by '+b.builder,80,y);const byEnd=80+g.measureText('built by '+b.builder).width,byY=y;
   const cw=14.4,rh=27,base=Math.max(y+46,H-210),sf=x=>base+26*Math.sin(x*.0052+seed)+13*Math.sin(x*.0131+seed*1.7)+5*Math.sin(x*.031-seed);
   const cols=['#dc1f3a','#b01b31','#7d1b2b','#541a26'],t=(short(b).toLowerCase().replace(/\s+/g,'-')+' ').repeat(1+Math.ceil(160/(name.length+1)));
   g.font=`500 24px ${M}`;
   for(let i=0;i*cw<1600;i++){const x=i*cw,s=sf(x);g.fillStyle='#ff4057';g.fillRect(x,s,cw-1.6,25);
     for(let r=0;;r++){const yy=s+52+r*rh;if(yy>H+30)break;const k=(r+hash(i,r)*1.3)/8;g.fillStyle=cols[Math.min(3,Math.floor(k*4))];g.fillText(t[(i+r*5)%t.length],x,yy)}}
-  const tx=80+seed%300,ty=sf(tx+230)-6,sl=Math.atan((sf(tx+330)-sf(tx+130))/200);
+  let tx=80+seed%300;if(sf(tx+230)-55<byY+14)tx=Math.max(tx,Math.min(1060,byEnd+50)); // the tag never covers the builder's name
+  const ty=sf(tx+230)-6,sl=Math.atan((sf(tx+330)-sf(tx+130))/200);
   g.save();g.translate(tx+230,ty+34);g.rotate(sl*.7);g.fillStyle='#4c1f2e';g.fillRect(-242,-48,514,102);g.fillStyle='#090909';g.fillRect(-240,-46,510,94);
   g.fillStyle='#fff3ec';g.font=`500 30px ${M}`;g.fillText('featured build',-214,-6);g.fillStyle='#a2a2a2';g.font=`400 24px ${M}`;g.fillText('independent community directory',-214,28);g.restore();
 }
